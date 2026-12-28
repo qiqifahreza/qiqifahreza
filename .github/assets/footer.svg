@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="62"
- viewBox="0 0 960 62" font-family="monospace" fill="#fff4da">
-<style>text{paint-order:stroke;stroke:#051b30;stroke-width:3px;stroke-linejoin:round}</style><g xmlns:xlink="http://www.w3.org/1999/xlink">
+ viewBox="0 0 960 62" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro', 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif" fill="#fff4da">
+<style>text{font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#051b30;stroke-width:3px;stroke-linejoin:round}</style><g xmlns:xlink="http://www.w3.org/1999/xlink">
 <style>@media(prefers-reduced-motion:no-preference){
 .sweep{animation:shine 3s linear infinite}
 @keyframes shine{from{transform:translateX(-220px)}33.333333%,100%{transform:translateX(1022px)}}
@@ -53,7 +53,6 @@
 .load{transform-box:fill-box;transform-origin:left;animation:load 5s ease-out infinite}
 @keyframes load{0%{transform:scaleX(.02)}24%,100%{transform:scaleX(1)}}
 }</style>
-<text x="36" y="37" font-size="25" fill="#ffda81">[qiqi@home ~]$ exit</text>
-<rect class="pulse" x="336" y="17" width="12" height="23" fill="#65d7ff"/>
+<text x="36" y="37" font-size="25" fill="#ffda81">[qiqi@home ~]$ exit<tspan class="pulse" dx="0.24em">▌</tspan></text>
 <text x="920" y="37" font-size="24" text-anchor="end">Thanks for visiting!</text>
 <rect class="load" x="36" y="49" width="884" height="3" fill="#65d7ff"/></svg>

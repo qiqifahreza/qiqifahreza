@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
- width="960" height="277" viewBox="0 0 960 277" font-family="monospace" fill="#fff4dd">
+ width="960" height="277" viewBox="0 0 960 277" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro', 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif" fill="#fff4dd">
 <style>
 @media (prefers-reduced-motion:no-preference){
  .float{animation:float 2.6s ease-in-out infinite}
@@ -10,7 +10,7 @@
  @keyframes pulse{50%{opacity:.32}}
 }
 </style>
-<style>text{paint-order:stroke;stroke:#051b30;stroke-width:3px;stroke-linejoin:round}</style><g xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>text{font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#051b30;stroke-width:3px;stroke-linejoin:round}</style><g xmlns:xlink="http://www.w3.org/1999/xlink">
 <style>@media(prefers-reduced-motion:no-preference){
 .sweep{animation:shine 3s linear infinite}
 @keyframes shine{from{transform:translateX(-220px)}33.333333%,100%{transform:translateX(1237px)}}

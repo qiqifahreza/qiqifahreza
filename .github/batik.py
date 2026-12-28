@@ -3,13 +3,16 @@ from base64 import b64encode
 from pathlib import Path
 
 
+FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro', 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif"
+
+
 def background(height, kind):
     image = b64encode(Path(".github/batik.png").read_bytes()).decode()
     # Every card crops the same 960-wide textile at its own height.
     size = 480
     canvas = max(height, 332)
     veil = {"header": .68, "tools": .74, "achievements": .74, "chart": .82}[kind]
-    return f'''<style>text{{paint-order:stroke;stroke:#051b30;stroke-width:3px;stroke-linejoin:round}}</style><g xmlns:xlink="http://www.w3.org/1999/xlink">
+    return f'''<style>text{{font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#051b30;stroke-width:3px;stroke-linejoin:round}}</style><g xmlns:xlink="http://www.w3.org/1999/xlink">
 <style>@media(prefers-reduced-motion:no-preference){{
 .sweep{{animation:shine 3s linear infinite}}
 @keyframes shine{{from{{transform:translateX(-220px)}}33.333333%,100%{{transform:translateX({960+height}px)}}}}

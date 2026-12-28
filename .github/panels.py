@@ -1,4 +1,4 @@
-from batik import background
+from batik import FONT, background
 """Self-contained SVG panels for GitHub's image renderer."""
 from base64 import b64encode
 from concurrent.futures import ThreadPoolExecutor
@@ -34,7 +34,7 @@ def panel(badges):
     mobile_panel(names, badges, icons)
     height = 179 + 98*((len(badges)+2)//3)
     out = [f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
- width="960" height="{height}" viewBox="0 0 960 {height}" font-family="monospace" fill="#fff4dd">
+ width="960" height="{height}" viewBox="0 0 960 {height}" font-family="{FONT}" fill="#fff4dd">
 {STYLE}
 {background(height, "tools")}
 <text x="20" y="28" font-size="19" fill="#65d6ff">~/tools</text>
@@ -64,7 +64,7 @@ def panel(badges):
 def mobile_panel(names, badges, icons):
     height = 1070 + len(badges)*184
     out = [f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
- width="960" height="{height}" viewBox="0 0 960 {height}" font-family="monospace" fill="#fff4dd">
+ width="960" height="{height}" viewBox="0 0 960 {height}" font-family="{FONT}" fill="#fff4dd">
 {STYLE}
 {background(height, "tools")}
 <text x="40" y="75" font-size="48" fill="#65d6ff">~/tools</text>''']

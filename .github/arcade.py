@@ -1,7 +1,7 @@
 """Animated, self-contained SVGs for the profile dashboard."""
 from html import escape
 from pathlib import Path
-from batik import background
+from batik import FONT, background
 from annual import fetch, portrait, chart
 
 ROOT = Path(".github/assets")
@@ -23,7 +23,7 @@ MOTION = """
 
 def write(name, height, body, css="", kind="chart"):
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="960" height="{height}"
- viewBox="0 0 960 {height}" font-family="monospace" fill="#fff4da">
+ viewBox="0 0 960 {height}" font-family="{FONT}" fill="#fff4da">
 {background(height, kind)}
 <style>@media(prefers-reduced-motion:no-preference){{{MOTION}{css}}}</style>
 {body}</svg>'''
@@ -59,32 +59,28 @@ def header():
     src, values = fetch()
     avatar, pie = portrait(src), chart(values)
     write("mobile-sudo-header", 640, f'''<g transform="translate(107 109) scale(1.65)">{avatar}</g>
-<text x="217" y="100" font-size="77" font-weight="bold" letter-spacing="-3">RifkyAlFareza</text>
+<text x="217" y="100" font-size="77" font-weight="bold" letter-spacing="-1.5">RifkyAlFareza</text>
 <text x="217" y="161" font-size="38" fill="{BLUE}">Operating Systems &amp; Software</text>
 <g transform="translate(34 192) scale(2.39)">{pie}</g>
 <g transform="translate(0 220)">
 <path stroke="#56829a" stroke-width="3" d="M36 285H924"/>
-<text x="40" y="367" font-size="44" fill="{GOLD}">$ ./sudo-run</text>
-<rect class="pulse" x="375" y="330" width="22" height="40" fill="{GOLD}"/>
+<text x="40" y="367" font-size="44" fill="{GOLD}">$ ./sudo-run<tspan class="pulse" dx="0.24em">▌</tspan></text>
 <g transform="translate(487 350) scale(1.15) translate(-538 -270)">
 <g transform="translate(570 270) scale(1.12)">{pacman()}</g>{monsters}</g></g>''', css, "header")
-    write("mobile-footer", 126, f'''<text x="38" y="76" font-size="41" fill="{GOLD}">$ exit</text>
-<rect class="pulse" x="206" y="43" width="20" height="37" fill="{BLUE}"/>
+    write("mobile-footer", 126, f'''<text x="38" y="76" font-size="41" fill="{GOLD}">$ exit<tspan class="pulse" dx="0.24em">▌</tspan></text>
 <text x="922" y="76" font-size="43" text-anchor="end">Thanks for visiting!</text>
 <rect class="load" x="36" y="102" width="884" height="5" fill="{BLUE}"/>''')
     write("sudo-header", 184, f'''<g transform="translate(68 62)">{avatar}</g>
-<text x="132" y="64" font-weight="bold" font-size="57" letter-spacing="-3">RifkyAlFareza</text>
+<text x="132" y="64" font-weight="bold" font-size="57" letter-spacing="-1.5">RifkyAlFareza</text>
 <text x="133" y="102" font-size="23" fill="{BLUE}">Operating Systems &amp; Software</text>
 <path stroke="#56829a" d="M28 124H934"/>
-<text x="28" y="161" font-size="21" fill="{GOLD}">[qiqi@home ~]$ ./sudo-run</text>
-<rect class="pulse" x="354" y="143" width="12" height="21" fill="{GOLD}"/>
+<text x="28" y="161" font-size="21" fill="{GOLD}">[qiqi@home ~]$ ./sudo-run<tspan class="pulse" dx="0.24em">▌</tspan></text>
 <g transform="translate(565 0)">{pie}</g>
 <g transform="translate(722 155) scale(.58) translate(-538 -270)">
 <g transform="translate(570 270) scale(1.12)">{pacman()}</g>
 <path class="pulse" d="M611 270h17" stroke="{GOLD}" stroke-width="5" stroke-dasharray="5 7"/>
 {monsters}</g>''', css, "header")
-    write("footer", 62, f'''<text x="36" y="37" font-size="25" fill="{GOLD}">[qiqi@home ~]$ exit</text>
-<rect class="pulse" x="336" y="17" width="12" height="23" fill="{BLUE}"/>
+    write("footer", 62, f'''<text x="36" y="37" font-size="25" fill="{GOLD}">[qiqi@home ~]$ exit<tspan class="pulse" dx="0.24em">▌</tspan></text>
 <text x="920" y="37" font-size="24" text-anchor="end">Thanks for visiting!</text>
 <rect class="load" x="36" y="49" width="884" height="3" fill="{BLUE}"/>''')
 
@@ -94,7 +90,7 @@ def projects(active):
     for repo in active[:5]:
         # Allow long identifiers to wrap within a narrow GitHub profile column.
         name = repo["name"].replace("_", "_&#8203;").replace("-", "-&#8203;")
-        rows.append(f"| **[{name}]({repo['html_url']})**<br>`{repo['language']}` | {repo['pushed_at'][:10]} |")
+        rows.append(f"| **[{name}]({repo['html_url']})**<br><sub>{repo['language']}</sub> | {repo['pushed_at'][:10]} |")
     return "\n".join(rows)
 
 
