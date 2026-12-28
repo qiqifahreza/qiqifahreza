@@ -181,7 +181,7 @@ def stats(days, counts, calendar, mobile_calendar):
 <text x="337" text-anchor="end" font-size="19" fill="{color}">{n/total:.1%}</text></g>'''
     write("sudo-calendar",height,body,".ring{animation:draw 8s ease-out infinite}@keyframes draw{0%{stroke-dashoffset:465}28%,100%{stroke-dashoffset:0}}")
     mobile = f'''<text x="32" y="57" font-size="41" fill="{GOLD}">{active} active days</text>
-<text x="928" y="57" text-anchor="end" font-size="37">{len(days)} days tracked</text>
+<text x="928" y="57" text-anchor="end" font-size="37">{min(days):%b %Y} – {max(days):%b %Y}</text>
 <g transform="translate(0 27)">{mobile_calendar}</g>
 <path d="M30 297H930" stroke="#527991" stroke-width="3"/>
 <text x="32" y="370" font-size="44" fill="{GOLD}">~/languages</text>

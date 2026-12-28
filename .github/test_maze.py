@@ -71,3 +71,21 @@ class MazeTests(TestCase):
                                 self.assertFalse(edge & used)
                                 used.update(edge)
         self.assertTrue(dodged)
+
+    def test_month_rollover(self):
+        from datetime import date, timedelta
+        from visuals import calendar_window, calendar
+        for today, expected in [
+            (date(2026,12,29), date(2026,1,1)),
+            (date(2027,1,1), date(2026,2,1)),
+            (date(2027,2,28), date(2026,3,1)),
+            (date(2028,2,29), date(2027,3,1)),
+        ]:
+            raw = {today-timedelta(days=i): 1 for i in range(1,367)}
+            days = calendar_window(raw, today)
+            self.assertEqual((min(days),max(days)),(expected,today))
+            self.assertEqual(days[today],0)
+            for mobile in (False, True):
+                # Check both variants with a sparse activity pattern.
+                svg = calendar({d:int(d.day==1) for d in days},mobile)
+                self.assertEqual(svg.count('y="65" font-size='),12)
