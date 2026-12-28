@@ -1,23 +1,25 @@
 ![RifkyAlFareza — Operating systems + software](.github/assets/terminal.svg)
 
-Saya sedang mendalami **sistem operasi dan pengembangan software**. Saya suka mengutak-atik terminal, mulai dari mengatur profil PowerShell di Windows sampai menjadikan layar utama Android sebagai ruang kerja Linux.
+<a href="https://archlinux.org/"><img align="right" width="165" alt="Arch Linux" src="https://archlinux.org/static/logos/archlinux-logo-dark-90dpi.png"></a>
 
-## Proyek unggulan
+Saya pakai **Arch Linux** sehari-hari dan sedang mendalami **sistem operasi serta pengembangan software**. Saya suka bereksperimen dengan shell, mulai dari mengatur profil PowerShell di Windows sampai menjalankan Debian di Android.
 
-### [Scara Linterm](https://github.com/qiqifahreza/ScaraLinterm) · Kotlin
+## Jejak kontribusi
 
-Bagaimana kalau saat membuka ponsel, kita langsung masuk ke terminal? Di Scara Linterm, saya menggabungkan terminal Debian, shell Android, dan aplikasi grafis Linux dalam satu launcher. Saya bisa berpindah ruang kerja tanpa menutup sesi terminal.
-
-[![Tampilan Scara Linterm di Android](https://raw.githubusercontent.com/qiqifahreza/ScaraLinterm/master/docs/scara-linterm-preview.svg)](https://github.com/qiqifahreza/ScaraLinterm)
-
-| Proyek lain | Yang saya kerjakan |
-| --- | --- |
-| [Custom PowerShell](https://github.com/qiqifahreza/Custom_PowerShell) | Menyiapkan profil PowerShell dan dukungan karakter Unicode di Windows. |
-| [Sistem Perpustakaan](https://github.com/qiqifahreza/Sistem-Perpustakaan_Mochamad-Rifki-Al-Farizi_0011) | Menerapkan pemrograman berorientasi objek dalam aplikasi Java. |
+![Kalender kontribusi GitHub setahun terakhir dengan pemindai terminal](.github/assets/calendar.svg)
 
 ## Keahlian yang saya kembangkan
 
-![Linux, Debian, Bash, PowerShell, Kotlin, Android Studio, Java, TypeScript, Python, Git, GitHub Actions](https://skillicons.dev/icons?i=linux,debian,bash,powershell,kotlin,androidstudio,java,ts,python,git,githubactions)
+<img width="42" alt="Linux" title="Linux" src="https://raw.githubusercontent.com/github/explore/main/topics/linux/linux.png">
+<img width="42" alt="Debian" title="Debian" src="https://raw.githubusercontent.com/github/explore/main/topics/debian/debian.png">
+<img width="42" alt="Bash" title="Bash" src="https://raw.githubusercontent.com/github/explore/main/topics/bash/bash.png">
+<img width="42" alt="PowerShell" title="PowerShell" src="https://raw.githubusercontent.com/github/explore/main/topics/powershell/powershell.png">
+<img width="42" alt="Kotlin" title="Kotlin" src="https://raw.githubusercontent.com/github/explore/main/topics/kotlin/kotlin.png">
+<img width="42" alt="Android" title="Android" src="https://raw.githubusercontent.com/github/explore/main/topics/android/android.png">
+<img width="42" alt="Java" title="Java" src="https://raw.githubusercontent.com/github/explore/main/topics/java/java.png">
+<img width="42" alt="TypeScript" title="TypeScript" src="https://raw.githubusercontent.com/github/explore/main/topics/typescript/typescript.png">
+<img width="42" alt="Python" title="Python" src="https://raw.githubusercontent.com/github/explore/main/topics/python/python.png">
+<img width="42" alt="Git" title="Git" src="https://raw.githubusercontent.com/github/explore/main/topics/git/git.png">
 
 - **Linux dan Android** — mengelola sesi shell, layanan Debian, dan aplikasi grafis Linux di Android.
 - **Otomasi** — menulis skrip Shell dan PowerShell serta memakai GitHub Actions untuk memperbarui profil ini.
@@ -25,10 +27,11 @@ Bagaimana kalau saat membuka ponsel, kita langsung masuk ke terminal? Di Scara L
 
 ## Pencapaian
 
-![Pull Shark, Quickdraw, dan YOLO](.github/assets/awards.svg)
+<a href="https://github.com/qiqifahreza?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/assets/quickdraw-default-39c6aec8ff89.png" width="96" alt="Achievement: Quickdraw" title="Achievement: Quickdraw"></a>
+<a href="https://github.com/qiqifahreza?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="96" alt="Achievement: YOLO" title="Achievement: YOLO"></a>
+<a href="https://github.com/qiqifahreza?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pull-shark-default-498c279a747d.png" width="96" alt="Achievement: Pull Shark" title="Achievement: Pull Shark"></a>
 
-- Merilis [Scara Linterm v1.3.0 Beta 2](https://github.com/qiqifahreza/ScaraLinterm/releases/tag/v1.3.0-beta.2) untuk pengujian di Android.
-- Meraih tiga lencana GitHub [Pull Shark](https://github.com/qiqifahreza?achievement=pull-shark&tab=achievements) · [Quickdraw](https://github.com/qiqifahreza?achievement=quickdraw&tab=achievements) · [YOLO](https://github.com/qiqifahreza?achievement=yolo&tab=achievements)
+[Lihat pencapaian di GitHub](https://github.com/qiqifahreza?tab=achievements)
 
 ## Proyek yang terakhir diperbarui
 
@@ -65,6 +68,9 @@ Bagaimana kalau saat membuka ponsel, kita langsung masuk ke terminal? Di Scara L
 
 <sub>Dihitung dari bahasa utama 23 repositori publik saya yang terdeteksi bahasanya, tanpa fork dan repo profil. [Statistik diperbarui setiap hari](https://github.com/qiqifahreza/qiqifahreza/actions/workflows/profile.yml).</sub>
 
-## Grafik kontribusi 3D
+<details>
+<summary>Kontribusi dalam 3D</summary>
 
 ![Grafik kontribusi GitHub](https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/lang/profile-night-rainbow.svg)
+
+</details>

@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="253" viewBox="0 0 960 253" font-family="monospace" font-size="19" fill="#fff4dd">
-<rect width="100%" height="100%" rx="16" fill="#12132b"/>
+<rect width="100%" height="100%" rx="16" fill="#091b2b"/>
 <text x="32" y="40">~/languages   •   23 repositori</text>
-<rect x="32.00" y="62" width="506.43" height="20" fill="#ffaf79"/>
-<circle cx="40" cy="125" r="8" fill="#ffaf79"/>
+<rect x="32.00" y="62" width="506.43" height="20" fill="#1793d1"/>
+<circle cx="40" cy="125" r="8" fill="#1793d1"/>
 <text x="60" y="131">Java</text>
-<text x="300" y="131" text-anchor="end" fill="#ffaf79">56.5%</text>
-<rect x="538.43" y="62" width="77.91" height="20" fill="#62e5cf"/>
-<circle cx="342" cy="125" r="8" fill="#62e5cf"/>
+<text x="300" y="131" text-anchor="end" fill="#1793d1">56.5%</text>
+<rect x="538.43" y="62" width="77.91" height="20" fill="#ffd582"/>
+<circle cx="342" cy="125" r="8" fill="#ffd582"/>
 <text x="362" y="131">Shell</text>
-<text x="602" y="131" text-anchor="end" fill="#62e5cf">8.7%</text>
+<text x="602" y="131" text-anchor="end" fill="#ffd582">8.7%</text>
 <rect x="616.35" y="62" width="77.91" height="20" fill="#b59aff"/>
 <circle cx="644" cy="125" r="8" fill="#b59aff"/>
 <text x="664" y="131">TypeScript</text>

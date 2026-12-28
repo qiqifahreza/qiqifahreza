@@ -1,3 +1,4 @@
+from visuals import refresh
 """Render the profile from public GitHub repositories."""
 from collections import Counter
 import json
@@ -23,12 +24,12 @@ def repositories():
 def chart(counts):
     from html import escape
     total = sum(counts.values())
-    colors = ['#ffaf79', '#62e5cf', '#b59aff', '#ff80ae', '#86bcff', '#f9de85',
+    colors = ['#1793d1', '#ffd582', '#b59aff', '#ff80ae', '#86bcff', '#f9de85',
               '#93de83', '#eb91ff', '#65cde9']
     height = 115 + 46 * ((len(counts) + 2) // 3)
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="{height}" '
            f'viewBox="0 0 960 {height}" font-family="monospace" font-size="19" fill="#fff4dd">',
-           '<rect width="100%" height="100%" rx="16" fill="#12132b"/>',
+           '<rect width="100%" height="100%" rx="16" fill="#091b2b"/>',
            f'<text x="32" y="40">~/languages   •   {total} repositori</text>']
     x = 32
     for i, (lang, n) in enumerate(sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))):
@@ -61,6 +62,7 @@ def render(repos):
         projects.append(f"| [{r['name']}]({r['html_url']}) | {r['language']} | {r['pushed_at'][:10]} |")
 
     return (Path("readme.source.md").read_text()
+            .replace("{{badges}}", refresh())
             .replace("{{projects}}", "\n".join(projects))
             .replace("{{languages}}", "\n".join(languages))
             .replace("{{count}}", str(len(public))))
