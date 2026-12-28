@@ -1,6 +1,4 @@
-<img align="right" width="88" src="https://avatars.githubusercontent.com/u/156492712?v=4" alt="qiqifahreza">
-
-# Halo, saya RifkyAlFareza 👋
+![RifkyAlFareza — Operating systems + software](.github/assets/terminal.svg)
 
 Saya sedang mendalami **sistem operasi dan pengembangan software**. Saya suka mengutak-atik terminal, mulai dari mengatur profil PowerShell di Windows sampai menjadikan layar utama Android sebagai ruang kerja Linux.
 
@@ -19,11 +17,15 @@ Bagaimana kalau saat membuka ponsel, kita langsung masuk ke terminal? Di Scara L
 
 ## Keahlian yang saya kembangkan
 
+![Linux, Debian, Bash, PowerShell, Kotlin, Android Studio, Java, TypeScript, Python, Git, GitHub Actions](https://skillicons.dev/icons?i=linux,debian,bash,powershell,kotlin,androidstudio,java,ts,python,git,githubactions)
+
 - **Linux dan Android** — mengelola sesi shell, layanan Debian, dan aplikasi grafis Linux di Android.
 - **Otomasi** — menulis skrip Shell dan PowerShell serta memakai GitHub Actions untuk memperbarui profil ini.
 - **Pengembangan aplikasi** — membangun aplikasi Android dengan Kotlin, berlatih OOP dan operasi berkas dengan Java, serta mengerjakan antarmuka web dengan TypeScript.
 
 ## Pencapaian
+
+![Pull Shark, Quickdraw, dan YOLO](.github/assets/awards.svg)
 
 - Merilis [Scara Linterm v1.3.0 Beta 2](https://github.com/qiqifahreza/ScaraLinterm/releases/tag/v1.3.0-beta.2) untuk pengujian di Android.
 - Meraih tiga lencana GitHub [Pull Shark](https://github.com/qiqifahreza?achievement=pull-shark&tab=achievements) · [Quickdraw](https://github.com/qiqifahreza?achievement=quickdraw&tab=achievements) · [YOLO](https://github.com/qiqifahreza?achievement=yolo&tab=achievements)
@@ -42,6 +44,11 @@ Bagaimana kalau saat membuka ponsel, kita langsung masuk ke terminal? Di Scara L
 
 ## Bahasa yang paling sering saya gunakan
 
+![Distribusi bahasa utama repositori](.github/assets/languages.svg)
+
+<details>
+<summary>Jumlah repositori per bahasa</summary>
+
 | Bahasa | Repositori | Persentase |
 | --- | ---: | ---: |
 | Java | 13 | 56.5% |
@@ -54,11 +61,10 @@ Bagaimana kalau saat membuka ponsel, kita langsung masuk ke terminal? Di Scara L
 | PowerShell | 1 | 4.3% |
 | Python | 1 | 4.3% |
 
+</details>
+
 <sub>Dihitung dari bahasa utama 23 repositori publik saya yang terdeteksi bahasanya, tanpa fork dan repo profil. [Statistik diperbarui setiap hari](https://github.com/qiqifahreza/qiqifahreza/actions/workflows/profile.yml).</sub>
 
-<details>
-<summary>Grafik kontribusi 3D</summary>
+## Grafik kontribusi 3D
 
 ![Grafik kontribusi GitHub](https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/lang/profile-night-rainbow.svg)
-
-</details>
