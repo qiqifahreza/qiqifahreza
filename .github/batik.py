@@ -3,7 +3,9 @@ from base64 import b64encode
 from pathlib import Path
 
 
-FONT = "'Segoe UI', 'Segoe UI Variable', system-ui, sans-serif"
+FONT = "'Profile Inter', system-ui, sans-serif"
+FONT_DATA = b64encode(Path(".github/fonts/InterVariable.woff2").read_bytes()).decode()
+LICENSE = Path(".github/fonts/OFL.txt").read_text()
 
 
 def background(height, kind):
@@ -12,7 +14,10 @@ def background(height, kind):
     size = 480
     canvas = max(height, 332)
     veil = {"header": .68, "tools": .74, "achievements": .74, "chart": .82}[kind]
-    return f'''<style>text{{font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#051b30;stroke-width:3px;stroke-linejoin:round}}</style><g xmlns:xlink="http://www.w3.org/1999/xlink">
+    return f'''<metadata><![CDATA[{LICENSE}]]></metadata>
+<style>
+@font-face{{font-family:'Profile Inter';src:url("data:font/woff2;base64,{FONT_DATA}") format("woff2");font-weight:100 900;font-style:normal}}
+text{{font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#051b30;stroke-width:3px;stroke-linejoin:round}}</style><g xmlns:xlink="http://www.w3.org/1999/xlink">
 <style>@media(prefers-reduced-motion:no-preference){{
 .sweep{{animation:shine 3s linear infinite}}
 @keyframes shine{{from{{transform:translateX(-220px)}}33.333333%,100%{{transform:translateX({960+height}px)}}}}

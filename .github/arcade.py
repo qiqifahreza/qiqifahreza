@@ -64,23 +64,23 @@ def header():
 <g transform="translate(34 192) scale(2.39)">{pie}</g>
 <g transform="translate(0 220)">
 <path stroke="#56829a" stroke-width="3" d="M36 285H924"/>
-<text x="40" y="367" font-size="44" fill="{GOLD}">$ ./sudo-run<tspan class="pulse" dx="0.24em">▌</tspan></text>
+<text x="40" y="367" font-size="44" fill="{GOLD}">$ ./sudo-run<tspan class="pulse" dx="0.24em" font-weight="900">|</tspan></text>
 <g transform="translate(487 350) scale(1.15) translate(-538 -270)">
 <g transform="translate(570 270) scale(1.12)">{pacman()}</g>{monsters}</g></g>''', css, "header")
-    write("mobile-footer", 126, f'''<text x="38" y="76" font-size="41" fill="{GOLD}">$ exit<tspan class="pulse" dx="0.24em">▌</tspan></text>
+    write("mobile-footer", 126, f'''<text x="38" y="76" font-size="41" fill="{GOLD}">$ exit<tspan class="pulse" dx="0.24em" font-weight="900">|</tspan></text>
 <text x="922" y="76" font-size="43" text-anchor="end">Thanks for visiting!</text>
 <rect class="load" x="36" y="102" width="884" height="5" fill="{BLUE}"/>''')
     write("sudo-header", 184, f'''<g transform="translate(68 62)">{avatar}</g>
 <text x="132" y="64" font-weight="bold" font-size="57" letter-spacing="-1.5">RifkyAlFareza</text>
 <text x="133" y="102" font-size="23" fill="{BLUE}">Operating Systems &amp; Software</text>
 <path stroke="#56829a" d="M28 124H934"/>
-<text x="28" y="161" font-size="21" fill="{GOLD}">[qiqi@home ~]$ ./sudo-run<tspan class="pulse" dx="0.24em">▌</tspan></text>
+<text x="28" y="161" font-size="21" fill="{GOLD}">[qiqi@home ~]$ ./sudo-run<tspan class="pulse" dx="0.24em" font-weight="900">|</tspan></text>
 <g transform="translate(565 0)">{pie}</g>
 <g transform="translate(722 155) scale(.58) translate(-538 -270)">
 <g transform="translate(570 270) scale(1.12)">{pacman()}</g>
 <path class="pulse" d="M611 270h17" stroke="{GOLD}" stroke-width="5" stroke-dasharray="5 7"/>
 {monsters}</g>''', css, "header")
-    write("footer", 62, f'''<text x="36" y="37" font-size="25" fill="{GOLD}">[qiqi@home ~]$ exit<tspan class="pulse" dx="0.24em">▌</tspan></text>
+    write("footer", 62, f'''<text x="36" y="37" font-size="25" fill="{GOLD}">[qiqi@home ~]$ exit<tspan class="pulse" dx="0.24em" font-weight="900">|</tspan></text>
 <text x="920" y="37" font-size="24" text-anchor="end">Thanks for visiting!</text>
 <rect class="load" x="36" y="49" width="884" height="3" fill="{BLUE}"/>''')
 
