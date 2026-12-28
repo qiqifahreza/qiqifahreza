@@ -2,6 +2,7 @@
 from html import escape
 from pathlib import Path
 from batik import background
+from annual import fetch, portrait, chart
 
 ROOT = Path(".github/assets")
 GOLD = "#ffda81"
@@ -46,7 +47,7 @@ def pacman():
 </g>'''
 
 
-def header(days):
+def header():
     css = """
 .chomp{animation:chomp .32s steps(1) infinite}
 @keyframes chomp{50%{opacity:1}}
@@ -55,30 +56,29 @@ def header(days):
         f'<g transform="translate({665+i*73} 272)"><g class="hop" style="animation-delay:-{i*.15}s">{ghost(i)}</g></g>'
         for i in range(4)
     )
-    recent = [int(bool(days[d])) for d in sorted(days)[-28:]]
-    bars = "".join(
-        f'<rect x="{599+i*12}" y="{88-27*v}" width="8" height="{8+27*v}" rx="2" fill="{BLUE if v else "#48708d"}"/>'
-        for i, v in enumerate(recent))
-    write("mobile-sudo-header", 420, f'''<text x="36" y="99" font-size="91" font-weight="bold" letter-spacing="-4">RifkyAlFareza</text>
-<text x="40" y="166" font-size="46" fill="{BLUE}">Operating Systems &amp; Software</text>
-<text x="40" y="249" font-size="40" fill="{GOLD}">{sum(recent)} active days / 28</text>
-<g transform="translate(-187 132) scale(1.17)"><g class="load">{bars}</g></g>
+    src, values = fetch()
+    avatar, pie = portrait(src), chart(values)
+    write("mobile-sudo-header", 640, f'''<g transform="translate(107 109) scale(1.65)">{avatar}</g>
+<text x="217" y="100" font-size="77" font-weight="bold" letter-spacing="-3">RifkyAlFareza</text>
+<text x="217" y="161" font-size="38" fill="{BLUE}">Operating Systems &amp; Software</text>
+<g transform="translate(34 192) scale(2.39)">{pie}</g>
+<g transform="translate(0 220)">
 <path stroke="#56829a" stroke-width="3" d="M36 285H924"/>
 <text x="40" y="367" font-size="44" fill="{GOLD}">$ ./sudo-run</text>
 <rect class="pulse" x="375" y="330" width="22" height="40" fill="{GOLD}"/>
 <g transform="translate(487 350) scale(1.15) translate(-538 -270)">
-<g transform="translate(570 270) scale(1.12)">{pacman()}</g>{monsters}</g>''', css, "header")
+<g transform="translate(570 270) scale(1.12)">{pacman()}</g>{monsters}</g></g>''', css, "header")
     write("mobile-footer", 126, f'''<text x="38" y="76" font-size="41" fill="{GOLD}">$ exit</text>
 <rect class="pulse" x="206" y="43" width="20" height="37" fill="{BLUE}"/>
 <text x="922" y="76" font-size="43" text-anchor="end">Thanks for visiting!</text>
 <rect class="load" x="36" y="102" width="884" height="5" fill="{BLUE}"/>''')
-    write("sudo-header", 184, f'''<text x="25" y="68" font-weight="bold" font-size="59" letter-spacing="-3">RifkyAlFareza</text>
-<text x="28" y="107" font-size="23" fill="{BLUE}">Operating Systems &amp; Software</text>
+    write("sudo-header", 184, f'''<g transform="translate(68 62)">{avatar}</g>
+<text x="132" y="64" font-weight="bold" font-size="57" letter-spacing="-3">RifkyAlFareza</text>
+<text x="133" y="102" font-size="23" fill="{BLUE}">Operating Systems &amp; Software</text>
 <path stroke="#56829a" d="M28 124H934"/>
 <text x="28" y="161" font-size="21" fill="{GOLD}">[qiqi@home ~]$ ./sudo-run</text>
 <rect class="pulse" x="354" y="143" width="12" height="21" fill="{GOLD}"/>
-<text x="599" y="42" fill="{GOLD}" font-size="18">{sum(recent)} active days / last 28</text>
-<g class="load">{bars}</g>
+<g transform="translate(565 0)">{pie}</g>
 <g transform="translate(722 155) scale(.58) translate(-538 -270)">
 <g transform="translate(570 270) scale(1.12)">{pacman()}</g>
 <path class="pulse" d="M611 270h17" stroke="{GOLD}" stroke-width="5" stroke-dasharray="5 7"/>

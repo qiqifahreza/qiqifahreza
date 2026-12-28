@@ -31,7 +31,7 @@ class Profile(HTMLParser):
     def render(self, counts):
         if len(self.days) < 350 or not self.badges:
             raise ValueError("Incomplete GitHub profile data")
-        header(self.days)
+        header()
         stats(self.days, counts, calendar(self.days), calendar(self.days, mobile=True))
         badges = [(src, name.removeprefix("Achievement: ")) for src, name in self.badges.values()]
         panel(badges)

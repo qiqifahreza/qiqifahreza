@@ -1,6 +1,6 @@
 <picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-sudo-header.svg">
-  <img src=".github/assets/sudo-header.svg?v=compact6" alt="RifkyAlFareza — Operating systems + software">
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-sudo-header.svg?v=year1">
+  <img src=".github/assets/sudo-header.svg?v=year1" alt="RifkyAlFareza — Operating systems and software · Contributions over the last 365 days">
 </picture>
 
 ## About me

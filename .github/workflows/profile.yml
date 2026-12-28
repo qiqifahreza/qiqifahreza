@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['readme.source.md', '.github/profile.py', '.github/visuals.py', '.github/panels.py', '.github/batik.py', '.github/batik.png', '.github/arcade.py', '.github/workflows/profile.yml']
+    paths: ['readme.source.md', '.github/profile.py', '.github/visuals.py', '.github/panels.py', '.github/batik.py', '.github/batik.png', '.github/arcade.py', '.github/annual.py', '.github/workflows/profile.yml']
 
 permissions:
   contents: write
