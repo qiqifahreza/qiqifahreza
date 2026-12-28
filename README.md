@@ -23,8 +23,8 @@ I work on software engineering and creative development. Right now, I'm learning
 ## Tools and achievements
 
 <picture>
-  <source media="(max-width: 1023px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-tools.svg?v=inter1">
-  <img src=".github/assets/tools.svg?v=inter1" alt="Linux, Debian, Android, Bash, PowerShell, Kotlin, Java, Python, TypeScript and Git. GitHub achievements: Quickdraw, YOLO, Pull Shark">
+  <source media="(max-width: 1023px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-tools.svg?v=grid3">
+  <img src=".github/assets/tools.svg?v=grid3" alt="Linux, Debian, Android, Bash, PowerShell, Kotlin, Java, Python, TypeScript and Git. GitHub achievements: Quickdraw, YOLO, Pull Shark">
 </picture>
 
 [View my GitHub achievements →](https://github.com/qiqifahreza?tab=achievements)

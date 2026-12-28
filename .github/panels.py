@@ -3,6 +3,8 @@ from batik import FONT, background
 from base64 import b64encode
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from textwrap import wrap
+from html import escape, unescape
 from urllib.request import urlopen
 
 ASSETS = Path(".github/assets")
@@ -26,13 +28,26 @@ def png(url):
     return "data:image/png;base64," + b64encode(data).decode()
 
 
+COLUMNS = 3
+
+
+def rows(count):
+    return (count + COLUMNS - 1) // COLUMNS
+
+
+def grid(index, count):
+    row, col = divmod(index, COLUMNS)
+    occupied = min(COLUMNS, count - row*COLUMNS)
+    return 20 + 310*col + 155*(COLUMNS-occupied), row
+
+
 def panel(badges):
     names = "Linux Debian Android Bash PowerShell Kotlin Java Python TypeScript Git".split()
     urls = [f"https://raw.githubusercontent.com/github/explore/main/topics/{n.lower()}/{n.lower()}.png" for n in names]
     with ThreadPoolExecutor(max_workers=4) as pool:
         icons = list(pool.map(png, urls + [url for url, _ in badges]))
     mobile_panel(names, badges, icons)
-    height = 179 + 98*((len(badges)+2)//3)
+    height = 179 + 98*rows(len(badges))
     out = [f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
  width="960" height="{height}" viewBox="0 0 960 {height}" font-family="{FONT}" fill="#fff4dd">
 {STYLE}
@@ -49,12 +64,11 @@ def panel(badges):
 <text x="20" y="162" font-size="19" fill="#ffda81">~/achievements</text>
 <text x="940" y="162" text-anchor="end" font-size="17">{len(badges)} unlocked</text>''')
     for i,(url,label) in enumerate(badges):
-        row,col = divmod(i,3)
-        width = 930 // min(3,len(badges)-3*row)
+        x,row = grid(i,len(badges))
         tier = next((t.title() for t in ("bronze","silver","gold") if f"-{t}-" in url), "Unlocked")
-        out.append(f'''<g transform="translate({20+col*width} {174+98*row})">
-<rect width="{width-10}" height="87" rx="12" fill="#102c42" stroke="#c79540"/>
-<rect width="{width-10}" height="87" rx="12" fill="none" class="edge" stroke="#ffda81" stroke-width="2" stroke-dasharray="46 249.31"/>
+        out.append(f'''<g transform="translate({x} {174+98*row})">
+<rect width="300" height="87" rx="12" fill="#102c42" stroke="#c79540"/>
+<rect width="300" height="87" rx="12" fill="none" class="edge" stroke="#ffda81" stroke-width="2" stroke-dasharray="46 249.31"/>
 <g class="float" style="animation-delay:-{i*.6}s"><image x="8" y="9" width="74" height="74" xlink:href="{icons[len(names)+i]}"/></g>
 <text x="94" y="39" font-size="{min(22,300//len(label))}" font-weight="bold">{label}</text>
 <text x="94" y="64" font-size="17" fill="#ffda81">{tier}</text></g>''')
@@ -62,7 +76,10 @@ def panel(badges):
 
 
 def mobile_panel(names, badges, icons):
-    height = 1070 + len(badges)*184
+    labels = [wrap(unescape(label), width=12) for _, label in badges]
+    lines = max(map(len, labels), default=1)
+    pitch = 258 + 46*lines
+    height = 1070 + rows(len(badges))*pitch
     out = [f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
  width="960" height="{height}" viewBox="0 0 960 {height}" font-family="{FONT}" fill="#fff4dd">
 {STYLE}
@@ -82,10 +99,15 @@ def mobile_panel(names, badges, icons):
 <text x="920" y="1020" font-size="36" text-anchor="end">{len(badges)} unlocked</text>''')
     for i,(url,label) in enumerate(badges):
         tier = next((t.title() for t in ("bronze","silver","gold") if f"-{t}-" in url), "Unlocked")
-        out.append(f'''<g transform="translate(34 {1056+i*184})">
-<rect width="892" height="162" rx="24" fill="#102c42" stroke="#c79540" stroke-width="3"/>
-<rect width="892" height="162" rx="24" fill="none" class="edge" stroke="#ffda81" stroke-width="5" stroke-dasharray="95 200"/>
-<g class="float"><image x="18" y="12" width="144" height="144" xlink:href="{icons[len(names)+i]}"/></g>
-<text x="198" y="75" font-size="{min(50,1050//len(label))}" font-weight="bold">{label}</text>
-<text x="198" y="129" font-size="37" fill="#ffda81">{tier}</text></g>''')
+        x,row = grid(i,len(badges))
+        title = "".join(
+            f'<text x="150" y="{200+23*(lines-len(labels[i]))+46*j}" font-size="{min(42,390//len(line))}" font-weight="bold">{escape(line)}</text>'
+            for j,line in enumerate(labels[i])
+        )
+        out.append(f'''<g transform="translate({x} {1056+row*pitch})" text-anchor="middle">
+<rect width="300" height="{pitch-16}" rx="24" fill="#102c42" stroke="#c79540" stroke-width="3"/>
+<rect width="300" height="{pitch-16}" rx="24" fill="none" class="edge" stroke="#ffda81" stroke-width="5" stroke-dasharray="95 200"/>
+<g class="float" style="animation-delay:-{i*.6}s"><image x="78" y="12" width="144" height="144" xlink:href="{icons[len(names)+i]}"/></g>
+{title}
+<text x="150" y="{pitch-46}" font-size="37" fill="#ffda81">{tier}</text></g>''')
     (ASSETS / "mobile-tools.svg").write_text("\n".join(out+["</svg>"]))
