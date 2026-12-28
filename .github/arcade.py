@@ -50,30 +50,21 @@ def header():
     css = """
 .chomp{animation:chomp .32s steps(1) infinite}
 @keyframes chomp{50%{opacity:1}}
-.run{animation:chase 9s linear infinite}
-@keyframes chase{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(820px)}}
-.flee{animation:escape 9s linear infinite}
-@keyframes escape{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(340px)}}
 """
-    monsters = []
-    for i in range(4):
-        x = 250 + i * 86
-        hit = 10 + (x-80-22)*80/480
-        css += f".m{i}{{animation:catch{i} 9s linear infinite}}@keyframes catch{i}{{0%,{hit}%{{opacity:1;transform:scale(1)}}{hit+3}%,100%{{opacity:0;transform:scale(.05)}}}}"
-        monsters.append(f'''<g transform="translate({x} 0)"><g class="m{i}">
-<g class="hop" style="animation-delay:-{i*.15}s">
-{ghost(i)}
-</g></g></g>''')
-    write("terminal", 332, f'''<defs><clipPath id="typing"><rect class="type" x="40" y="16" width="360" height="40"/></clipPath></defs>
+    monsters = "".join(
+        f'<g transform="translate({665+i*73} 272)"><g class="hop" style="animation-delay:-{i*.15}s">{ghost(i)}</g></g>'
+        for i in range(4)
+    )
+    write("sudo-header", 332, f'''<defs><clipPath id="typing"><rect class="type" x="40" y="16" width="360" height="40"/></clipPath></defs>
 <text clip-path="url(#typing)" x="40" y="44" font-size="21" fill="{GOLD}">[ OK ] Arch Linux ready</text>
 <text x="36" y="121" font-weight="bold" font-size="64" letter-spacing="-3">RifkyAlFareza</text>
 <text x="40" y="164" font-size="23" fill="{BLUE}">Arch Linux / Systems &amp; Software</text>
 <text x="40" y="210" font-size="21" fill="{GOLD}">[qiqi@arch ~]$ ./sudo-run</text>
 <rect class="pulse" x="366" y="192" width="12" height="21" fill="{GOLD}"/>
-<rect x="22" y="232" width="916" height="80" rx="12" fill="#04192e" stroke="{GOLD}"/>
-<path d="M46 274H915" stroke="#487593" stroke-dasharray="4 14" stroke-width="4"/>
-<g transform="translate(0 274)"><g class="flee">{''.join(monsters)}</g>
-<g class="run"><g transform="translate(80 0)">{pacman()}</g></g></g>''', css, "header")
+<rect x="522" y="226" width="416" height="88" rx="20" fill="#04192e" stroke="{GOLD}" stroke-width="2"/>
+<g transform="translate(570 270) scale(1.12)">{pacman()}</g>
+<path class="pulse" d="M611 270h17" stroke="{GOLD}" stroke-width="5" stroke-dasharray="5 7"/>
+{monsters}''', css, "header")
     write("footer", 94, f'''<text x="36" y="56" font-size="25" fill="{GOLD}">[qiqi@arch ~]$ exit</text>
 <rect class="pulse" x="336" y="36" width="12" height="23" fill="{BLUE}"/>
 <text x="920" y="56" font-size="24" text-anchor="end">Thanks for visiting!</text>
@@ -97,13 +88,27 @@ def chase(cells):
         if (a, b) != (x, y):
             route.append((x, y, distance + abs(a-x) + abs(b-y)))
 
-    for x, y in sorted(cells):
-        move(x, route[-1][1])
-        move(x, y)
-        arrivals[x, y] = route[-1][2]
-    move(921, route[-1][1])
+    # Sweep each active week from the nearer end. Register every square
+    # on first contact, including those crossed while turning into a week.
+    columns = {}
+    for x, y in cells:
+        columns.setdefault(x, []).append(y)
+    for x, rows in sorted(columns.items()):
+        entry = route[-1][1]
+        move(x, entry)
+        for y in sorted(rows, reverse=entry > (min(rows)+max(rows))/2):
+            move(x, y)
+    move(max(921, route[-1][0]), route[-1][1])
+    targets = set(cells)
+    for (x, y, d), (u, v, end) in zip(route, route[1:]):
+        for k in range(0, end-d+1, 17):
+            point = (x+k if u>x else x, y+k if v>y else y-k if v<y else y)
+            if point in targets:
+                arrivals.setdefault(point, d+k)
+    assert arrivals.keys() == targets
     distance = route[-1][2]
     duration = distance / 112 + 4
+    reset = 100 - 1.5*100/duration
     frames = []
     turns = []
     for j, (x, y, d) in enumerate(route):
@@ -117,9 +122,9 @@ def chase(cells):
 .cast{{opacity:0}}
 @media(prefers-reduced-motion:no-preference){{
 .cast{{animation:travel {duration}s linear infinite}}
-@keyframes travel{{0%{{transform:translate(37px,135px);opacity:0}}5%{{opacity:1}}
+@keyframes travel{{0%{{transform:translate(37px,135px);opacity:0}}{50/duration:.3f}%{{opacity:1}}
 {''.join(frames)}
-94%{{opacity:1}}100%{{opacity:0;transform:translate({route[-1][0]}px,{route[-1][1]}px)}}}}
+{reset:.3f}%{{opacity:1}}100%{{opacity:0;transform:translate({route[-1][0]}px,{route[-1][1]}px)}}}}
 .face{{animation:turn {duration}s steps(1) infinite}}
 @keyframes turn{{{''.join(turns)}}}
 .chomp{{animation:chew .24s steps(1) infinite}}
@@ -127,11 +132,20 @@ def chase(cells):
 """
     for i, point in enumerate(cells):
         hit = (1+arrivals[point]/112)*100/duration
-        css += f".dot{i}{{animation:eat{i} {duration}s linear infinite}}@keyframes eat{i}{{0%,{hit:.3f}%{{opacity:1}}{hit+.4:.3f}%,94%{{opacity:0}}100%{{opacity:1}}}}\n"
+        css += f".dot{i}{{animation:eat{i} {duration}s linear infinite}}@keyframes eat{i}{{0%,{hit:.3f}%{{opacity:1}}{hit+5/duration:.3f}%,{reset:.3f}%{{opacity:0}}100%{{opacity:1}}}}\n"
+    # One scrolling score strip, synchronized with the cell animations.
+    score = ['<svg x="700" y="10" width="230" height="32" overflow="hidden"><g class="score">']
+    steps = ["0%{transform:translateY(0)}"]
+    for n, d in enumerate([0]+sorted(arrivals.values())):
+        score.append(f'<text x="228" y="{23+n*32}" font-size="18" text-anchor="end">Eaten  {n} / {len(cells)}</text>')
+        if n:
+            steps.append(f"{(1+d/112)*100/duration:.3f}%{{transform:translateY(-{32*n}px)}}")
+    css += f".score{{animation:count {duration}s steps(1) infinite}}@keyframes count{{{''.join(steps)}100%{{transform:translateY(0)}}}}"
+    score.append('</g></svg>')
     sprites = [f'<g class="cast"><g class="face"><g transform="scale(.48)">{pacman()}</g></g></g>']
     for i in range(4):
         sprites.append(f'<g class="cast" style="animation-delay:{(i+1)*.33}s"><g transform="scale(.54)">{ghost(i)}</g></g>')
-    return '<style>'+css+'}</style>'+''.join(reversed(sprites))
+    return '<style>'+css+'}</style>'+''.join(score)+''.join(reversed(sprites))
 
 
 def stats(days, counts):

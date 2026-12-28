@@ -1,4 +1,4 @@
-![RifkyAlFareza — Operating systems + software](.github/assets/terminal.svg)
+![RifkyAlFareza — Operating systems + software](.github/assets/sudo-header.svg)
 
 ## About me
 
@@ -8,7 +8,7 @@ I'm **Mochamad Rifki Al Farizi**. I use **Arch Linux** every day and explore how
 
 ## Contributions · `SUDO chase`
 
-![A year of GitHub contributions with Pac-Man eating active squares as four SUDO ghosts follow](.github/assets/calendar.svg)
+![A year of GitHub contributions with Pac-Man eating active squares as four SUDO ghosts follow](.github/assets/sudo-calendar.svg)
 
 ## Tools and skills
 

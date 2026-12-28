@@ -74,4 +74,4 @@ def calendar(days):
     for i, color in enumerate(palette):
         parts.append(f'<rect x="{762+20*i}" y="213" width="14" height="14" rx="3" fill="{color}"/>')
     parts.append(chase(cells))
-    Path(".github/assets/calendar.svg").write_text("\n".join(parts + ["</svg>"]))
+    Path(".github/assets/sudo-calendar.svg").write_text("\n".join(parts + ["</svg>"]))
