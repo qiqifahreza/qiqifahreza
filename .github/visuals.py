@@ -32,7 +32,7 @@ class Profile(HTMLParser):
         if len(self.days) < 350 or not self.badges:
             raise ValueError("Incomplete GitHub profile data")
         header(self.days)
-        stats(self.days, counts, calendar(self.days))
+        stats(self.days, counts, calendar(self.days), calendar(self.days, mobile=True))
         badges = [(src, name.removeprefix("Achievement: ")) for src, name in self.badges.values()]
         panel(badges)
         return ", ".join(label for _, label in badges)
@@ -46,18 +46,20 @@ def refresh(counts):
     return profile.render(counts)
 
 
-def calendar(days):
+def calendar(days, mobile=False):
     palette = ["#19354a", "#125783", "#1793d1", "#75dbff", "#ffd582"]
     start = min(days)
     offset = (start.weekday() + 1) % 7
     parts = ['''<text x="30" y="34" font-size="19">qiqi@home ~ $ git log --graph</text>''']
+    if mobile:
+        parts = []
     cells = []
     for day, level in sorted(days.items()):
         week, row = divmod((day-start).days + offset, 7)
         x = 30 + week * 17
-        if day.day == 1 and x < 916:
+        if day.day == 1 and (x < 916 if not mobile else x < 900 and day.month % 2):
             month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[day.month-1]
-            parts.append(f'<text x="{x}" y="65" font-size="14" fill="#c8e6ff">{month}</text>')
+            parts.append(f'<text x="{x}" y="65" font-size="{32 if mobile else 14}" fill="#c8e6ff">{month}</text>')
         y = 77 + 17*row
         tile = f'x="{x}" y="{y}" width="14" height="14" rx="3"'
         parts.append(f'<rect {tile} fill="{palette[0]}"/>')
@@ -68,5 +70,8 @@ def calendar(days):
 <text x="685" y="226" font-size="15">Less</text><text x="873" y="226" font-size="15">More</text>''')
     for i, color in enumerate(palette):
         parts.append(f'<rect x="{762+20*i}" y="213" width="14" height="14" rx="3" fill="{color}"/>')
-    parts.append(chase(cells))
+    if mobile:
+        parts[-6] = '<text x="532" y="246" font-size="34">Less</text><text x="840" y="246" font-size="34">More</text>'
+        parts[-5:] = [f'<rect x="{640+36*i}" y="220" width="28" height="28" rx="5" fill="{color}"/>' for i, color in enumerate(palette)]
+    parts.append(chase(cells, mobile))
     return "\n".join(parts)

@@ -59,6 +59,19 @@ def header(days):
     bars = "".join(
         f'<rect x="{599+i*12}" y="{88-27*v}" width="8" height="{8+27*v}" rx="2" fill="{BLUE if v else "#48708d"}"/>'
         for i, v in enumerate(recent))
+    write("mobile-sudo-header", 420, f'''<text x="36" y="99" font-size="91" font-weight="bold" letter-spacing="-4">RifkyAlFareza</text>
+<text x="40" y="166" font-size="46" fill="{BLUE}">Operating Systems &amp; Software</text>
+<text x="40" y="249" font-size="40" fill="{GOLD}">{sum(recent)} active days / 28</text>
+<g transform="translate(-187 132) scale(1.17)"><g class="load">{bars}</g></g>
+<path stroke="#56829a" stroke-width="3" d="M36 285H924"/>
+<text x="40" y="367" font-size="44" fill="{GOLD}">$ ./sudo-run</text>
+<rect class="pulse" x="375" y="330" width="22" height="40" fill="{GOLD}"/>
+<g transform="translate(487 350) scale(1.15) translate(-538 -270)">
+<g transform="translate(570 270) scale(1.12)">{pacman()}</g>{monsters}</g>''', css, "header")
+    write("mobile-footer", 126, f'''<text x="38" y="76" font-size="41" fill="{GOLD}">$ exit</text>
+<rect class="pulse" x="206" y="43" width="20" height="37" fill="{BLUE}"/>
+<text x="922" y="76" font-size="43" text-anchor="end">Thanks for visiting!</text>
+<rect class="load" x="36" y="102" width="884" height="5" fill="{BLUE}"/>''')
     write("sudo-header", 184, f'''<text x="25" y="68" font-weight="bold" font-size="59" letter-spacing="-3">RifkyAlFareza</text>
 <text x="28" y="107" font-size="23" fill="{BLUE}">Operating Systems &amp; Software</text>
 <path stroke="#56829a" d="M28 124H934"/>
@@ -83,7 +96,7 @@ def projects(active):
     return "\n".join(rows)
 
 
-def chase(cells):
+def chase(cells, mobile=False):
     # Move along grid lines. Use the same clock for the sprites and the cells.
     route = [(37, 135, 0)]
     arrivals = {}
@@ -147,13 +160,15 @@ def chase(cells):
             steps.append(f"{(1+d/112)*100/duration:.3f}%{{transform:translateY(-{32*n}px)}}")
     css += f".score{{animation:count {duration}s steps(1) infinite}}@keyframes count{{{''.join(steps)}100%{{transform:translateY(0)}}}}"
     score.append('</g></svg>')
+    if mobile:
+        score = ['<g transform="translate(-1460 184) scale(2)">', *score, "</g>"]
     sprites = [f'<g class="cast"><g class="face"><g transform="scale(.48)">{pacman()}</g></g></g>']
     for i in range(4):
         sprites.append(f'<g class="cast" style="animation-delay:{(i+1)*.33}s"><g transform="scale(.54)">{ghost(i)}</g></g>')
     return '<style>'+css+'}</style>'+''.join(score)+''.join(reversed(sprites))
 
 
-def stats(days, counts, calendar):
+def stats(days, counts, calendar, mobile_calendar):
     total = sum(counts.values())
     active = sum(bool(level) for level in days.values())
     colors = [BLUE, GOLD, "#cbb0ff", "#fe9db6", "#92f2bc", "#ffac79", "#9feaff", "#f6a4ff", "#bbde70"]
@@ -174,3 +189,17 @@ def stats(days, counts, calendar):
 <rect class="load" style="animation-delay:-{i*.12}s" x="138" y="-12" width="{123*n/total:.2f}" height="11" rx="5" fill="{color}"/>
 <text x="337" text-anchor="end" font-size="19" fill="{color}">{n/total:.1%}</text></g>'''
     write("sudo-calendar",height,body,".ring{animation:draw 8s ease-out infinite}@keyframes draw{0%{stroke-dashoffset:465}28%,100%{stroke-dashoffset:0}}")
+    mobile = f'''<text x="32" y="57" font-size="41" fill="{GOLD}">{active} active days</text>
+<text x="928" y="57" text-anchor="end" font-size="37">{len(days)} days tracked</text>
+<g transform="translate(0 27)">{mobile_calendar}</g>
+<path d="M30 297H930" stroke="#527991" stroke-width="3"/>
+<text x="32" y="370" font-size="44" fill="{GOLD}">~/languages</text>
+<text x="928" y="370" font-size="37" text-anchor="end">{total} repos</text>'''
+    for i,(lang,n) in enumerate(counts.most_common()):
+        color = colors[i%len(colors)]
+        mobile += f'''<g transform="translate(32 {447+65*i})">
+<text font-size="{min(41,580//len(lang))}">{escape(lang)}</text>
+<rect x="380" y="-25" width="335" height="22" rx="11" fill="#254562"/>
+<rect class="load" x="380" y="-25" width="{335*n/total:.2f}" height="22" rx="11" fill="{color}"/>
+<text x="896" text-anchor="end" font-size="40" fill="{color}">{n/total:.1%}</text></g>'''
+    write("mobile-sudo-calendar", 425+65*len(counts), mobile)

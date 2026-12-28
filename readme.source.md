@@ -1,4 +1,7 @@
-![RifkyAlFareza — Operating systems + software](.github/assets/sudo-header.svg?v=compact6)
+<picture>
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-sudo-header.svg">
+  <img src=".github/assets/sudo-header.svg?v=compact6" alt="RifkyAlFareza — Operating systems + software">
+</picture>
 
 ## About me
 
@@ -8,13 +11,19 @@ I'm **Mochamad Rifki Al Farizi**. I explore how operating systems work by buildi
 
 ## Contributions and languages
 
-![A year of GitHub contributions with Pac-Man eating active squares as four SUDO ghosts follow, active days and language breakdown](.github/assets/sudo-calendar.svg?v=compact6)
+<picture>
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-sudo-calendar.svg">
+  <img src=".github/assets/sudo-calendar.svg?v=compact6" alt="A year of GitHub contributions with Pac-Man eating active squares as four SUDO ghosts follow, active days and language breakdown">
+</picture>
 
 <sub>Each public repository with a detected language counts once. Forks and this profile are excluded. [Updated daily](https://github.com/qiqifahreza/qiqifahreza/actions/workflows/profile.yml).</sub>
 
 ## Tools and achievements
 
-[![Linux, Debian, Android, Bash, PowerShell, Kotlin, Java, Python, TypeScript and Git. GitHub achievements: {{badges}}](.github/assets/tools.svg?v=compact6)](https://github.com/qiqifahreza?tab=achievements)
+<a href="https://github.com/qiqifahreza?tab=achievements"><picture>
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-tools.svg">
+  <img src=".github/assets/tools.svg?v=compact6" alt="Linux, Debian, Android, Bash, PowerShell, Kotlin, Java, Python, TypeScript and Git. GitHub achievements: {{badges}}">
+</picture></a>
 
 - **Linux and Android** — I work with shell sessions, Debian services, and graphical Linux apps on Android.
 - **Automation** — I write shell and PowerShell scripts and use GitHub Actions to keep this profile up to date.
@@ -26,4 +35,7 @@ I'm **Mochamad Rifki Al Farizi**. I explore how operating systems work by buildi
 
 **[Browse all repositories →](https://github.com/qiqifahreza?tab=repositories)**
 
-![Thanks for visiting](.github/assets/footer.svg?v=compact6)
+<picture>
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-footer.svg">
+  <img src=".github/assets/footer.svg?v=compact6" alt="Thanks for visiting">
+</picture>
