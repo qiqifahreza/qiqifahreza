@@ -75,6 +75,6 @@ def calendar(days, mobile=False):
         parts[-6] = '<text x="532" y="246" font-size="34">Less</text><text x="840" y="246" font-size="34">More</text>'
         parts[-5:] = [f'<rect x="{640+36*i}" y="220" width="28" height="28" rx="5" fill="{color}"/>' for i, color in enumerate(palette)]
     columns = week + 1
-    parts.append(draw(columns))
-    parts.append(chase(cells, columns, mobile))
+    parts.append(draw(columns, max(days).year))
+    parts.append(chase(cells, columns, max(days).year, mobile))
     return "\n".join(parts)

@@ -1,7 +1,7 @@
 """Animated, self-contained SVGs for the profile dashboard."""
 from html import escape
 from pathlib import Path
-from maze import plan
+from maze import pursuit, STEP
 from batik import FONT, background
 from annual import fetch, portrait, chart
 
@@ -95,8 +95,8 @@ def projects(active):
     return "\n".join(rows)
 
 
-def chase(cells, columns, mobile=False):
-    route, arrivals = plan(cells, columns)
+def chase(cells, columns, year, mobile=False):
+    route, arrivals, tracks = pursuit(cells, columns, year)
     distance = route[-1][2]
     duration = distance / 112 + 4
     reset = 100 - 1.5*100/duration
@@ -138,8 +138,24 @@ def chase(cells, columns, mobile=False):
     if mobile:
         score = ['<g transform="translate(-1460 184) scale(2)">', *score, "</g>"]
     sprites = [f'<g class="cast"><g class="face"><g transform="scale(.265)">{pacman()}</g></g></g>']
-    for i in range(4):
-        sprites.append(f'<g class="cast" style="animation-delay:{(i+1)*.22}s"><g transform="scale(.265)">{ghost(i)}</g></g>')
+    for i, track in enumerate(tracks):
+        moves = []
+        for t, (x,y) in enumerate(track):
+            if 0 < t < len(track)-1:
+                a,b = track[t-1]
+                u,v = track[t+1]
+                if (x-a,y-b) == (u-x,v-y):
+                    continue
+            when = (1+t*STEP/112)*100/duration
+            moves.append(f"{when:.3f}%{{transform:translate({x}px,{y}px)}}")
+        css += f"""
+.ghost{i}{{animation:hunt{i} {duration}s linear infinite}}
+@keyframes hunt{i}{{0%{{opacity:0;transform:translate({track[0][0]}px,{track[0][1]}px)}}
+{100/duration:.3f}%,{100-300/duration:.3f}%{{opacity:1}}
+{''.join(moves)}
+{reset:.3f}%,100%{{opacity:0;transform:translate({x}px,{y}px)}}}}
+"""
+        sprites.append(f'<g class="cast ghost{i}"><g transform="scale(.265)">{ghost(i)}</g></g>')
     return '<style>'+css+'}</style>'+''.join(score)+''.join(reversed(sprites))
 
 

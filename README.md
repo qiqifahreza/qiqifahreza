@@ -14,8 +14,8 @@ I work on software engineering and creative development. Right now, I'm learning
 ## Contributions and languages
 
 <picture>
-  <source media="(max-width: 1023px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-sudo-calendar.svg?v=maze1">
-  <img src=".github/assets/sudo-calendar.svg?v=maze1" alt="A year of GitHub contributions with Pac-Man navigating a maze to eat the nearest active squares as four SUDO ghosts follow, active days and language breakdown">
+  <source media="(max-width: 1023px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-sudo-calendar.svg?v=hunt2">
+  <img src=".github/assets/sudo-calendar.svg?v=hunt2" alt="A year of GitHub contributions with Pac-Man navigating a maze to eat the nearest active squares as four SUDO ghosts give chase, active days and language breakdown">
 </picture>
 
 <sub>Each public repository with a detected language counts once. Forks and this profile are excluded. [Updated daily](https://github.com/qiqifahreza/qiqifahreza/actions/workflows/profile.yml).</sub>
