@@ -13,10 +13,6 @@ MOTION = """
 @keyframes type{0%{width:0}30%,95%{width:360px}}
 .jaw{animation:bite .35s ease-in-out infinite alternate}
 @keyframes bite{to{transform:translateY(-12px)}}
-.run{animation:run 9s linear infinite}
-@keyframes run{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(910px)}}
-.flee{animation:flee 9s linear infinite}
-@keyframes flee{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(410px)}}
 .hop{animation:hop .48s ease-in-out infinite alternate}
 @keyframes hop{to{transform:translateY(-6px)}}
 .load{transform-box:fill-box;transform-origin:left;animation:load 8s ease-out infinite}
@@ -40,18 +36,34 @@ def robot():
 <path class="jaw" fill="#ffae3f" stroke="#03192d" stroke-width="2" d="M-16 8H12L23 4V13L10 18H-16Z"/>'''
 
 
+def pacman():
+    # Adapt the supplied pixel row, facing right along the terminal track.
+    return '''<g fill="#fff600" shape-rendering="crispEdges">
+<path d="M-10 -26H10V-22H18V-18H22V-10H14V-6H4V-2H-6V2H4V6H14V10H22V18H18V22H10V26H-10V22H-18V18H-22V10H-26V-10H-22V-18H-18V-22H-10Z"/>
+<path class="chomp" opacity="0" d="M-8 -3H2V-7H12V-11H22V-10H26V10H22V11H12V7H2V3H-8Z"/>
+</g>'''
+
+
 def header():
-    css = ""
+    css = """
+.chomp{animation:chomp .32s steps(1) infinite}
+@keyframes chomp{50%{opacity:1}}
+.run{animation:chase 9s linear infinite}
+@keyframes chase{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(820px)}}
+.flee{animation:escape 9s linear infinite}
+@keyframes escape{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(340px)}}
+"""
     monsters = []
-    for i, (letter, color) in enumerate(zip("SUDO", ["#ff8998", BLUE, "#bca4ff", "#94f7bb"])):
+    for i, (letter, color) in enumerate(zip("SUDO", ["#ef0010", "#0aade1", "#ff8900", "#f69eb8"])):
         x = 250 + i * 86
-        hit = 10 + (x-80-20)*80/500
-        css += f".m{i}{{animation:catch{i} 9s linear infinite}}@keyframes catch{i}{{0%,{hit}%{{opacity:1}}{hit+1}%,100%{{opacity:0}}}}"
+        hit = 10 + (x-80-22)*80/480
+        css += f".m{i}{{animation:catch{i} 9s linear infinite}}@keyframes catch{i}{{0%,{hit}%{{opacity:1;transform:scale(1)}}{hit+3}%,100%{{opacity:0;transform:scale(.05)}}}}"
         monsters.append(f'''<g transform="translate({x} 0)"><g class="m{i}">
 <g class="hop" style="animation-delay:-{i*.15}s">
-<path fill="{color}" stroke="#051a32" stroke-width="2" d="M-23 -26L-9 -17H9L23 -26L20 -8L26 5L20 18H12V23H4V18H-4V23H-12V18H-20L-26 5L-20 -8Z"/>
-<path fill="#071d32" d="M-13 -12H-6V-7H-13ZM6 -12H13V-7H6Z"/>
-<text y="14" text-anchor="middle" font-weight="bold" font-size="23" style="stroke:none;fill:#03192d">{letter}</text>
+<path fill="{color}" d="M-24 26V-4H-20V-16H-16V-20H-8V-24H8V-20H16V-16H20V-4H24V26H20V22H16V18H12V22H8V26H4V20H-4V26H-8V22H-12V18H-16V22H-20V26Z"/>
+<path fill="white" d="M-17 -12H-13V-15H-5V-12H-2V-2H-5V1H-13V-2H-17Z M3 -12H7V-15H15V-12H18V-2H15V1H7V-2H3Z"/>
+<path fill="#075bb8" d="M-17 -9H-9V-2H-17ZM3 -9H11V-2H3Z"/>
+<text y="18" text-anchor="middle" font-weight="bold" font-size="21" style="stroke:#03192d;stroke-width:3;fill:white">{letter}</text>
 </g></g></g>''')
     write("terminal", 332, f'''<defs><clipPath id="typing"><rect class="type" x="40" y="16" width="360" height="40"/></clipPath></defs>
 <text clip-path="url(#typing)" x="40" y="44" font-size="21" fill="{GOLD}">[ OK ] Arch Linux ready</text>
@@ -62,7 +74,7 @@ def header():
 <rect x="22" y="232" width="916" height="80" rx="12" fill="#04192e" stroke="{GOLD}"/>
 <path d="M46 274H915" stroke="#487593" stroke-dasharray="4 14" stroke-width="4"/>
 <g transform="translate(0 274)"><g class="flee">{''.join(monsters)}</g>
-<g class="run"><g transform="translate(80 0)">{robot()}</g></g></g>''', css, "header")
+<g class="run"><g transform="translate(80 0)">{pacman()}</g></g></g>''', css, "header")
     write("footer", 94, f'''<text x="36" y="56" font-size="25" fill="{GOLD}">[qiqi@arch ~]$ exit</text>
 <rect class="pulse" x="336" y="36" width="12" height="23" fill="{BLUE}"/>
 <text x="920" y="56" font-size="24" text-anchor="end">Thanks for visiting!</text>

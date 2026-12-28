@@ -31,10 +31,6 @@
 @keyframes type{0%{width:0}30%,95%{width:360px}}
 .jaw{animation:bite .35s ease-in-out infinite alternate}
 @keyframes bite{to{transform:translateY(-12px)}}
-.run{animation:run 9s linear infinite}
-@keyframes run{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(910px)}}
-.flee{animation:flee 9s linear infinite}
-@keyframes flee{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(410px)}}
 .hop{animation:hop .48s ease-in-out infinite alternate}
 @keyframes hop{to{transform:translateY(-6px)}}
 .load{transform-box:fill-box;transform-origin:left;animation:load 8s ease-out infinite}

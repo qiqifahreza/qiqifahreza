@@ -31,15 +31,18 @@
 @keyframes type{0%{width:0}30%,95%{width:360px}}
 .jaw{animation:bite .35s ease-in-out infinite alternate}
 @keyframes bite{to{transform:translateY(-12px)}}
-.run{animation:run 9s linear infinite}
-@keyframes run{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(910px)}}
-.flee{animation:flee 9s linear infinite}
-@keyframes flee{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(410px)}}
 .hop{animation:hop .48s ease-in-out infinite alternate}
 @keyframes hop{to{transform:translateY(-6px)}}
 .load{transform-box:fill-box;transform-origin:left;animation:load 8s ease-out infinite}
 @keyframes load{0%{transform:scaleX(.02)}24%,100%{transform:scaleX(1)}}
-.m0{animation:catch0 9s linear infinite}@keyframes catch0{0%,34.0%{opacity:1}35.0%,100%{opacity:0}}.m1{animation:catch1 9s linear infinite}@keyframes catch1{0%,47.76%{opacity:1}48.76%,100%{opacity:0}}.m2{animation:catch2 9s linear infinite}@keyframes catch2{0%,61.52%{opacity:1}62.52%,100%{opacity:0}}.m3{animation:catch3 9s linear infinite}@keyframes catch3{0%,75.28%{opacity:1}76.28%,100%{opacity:0}}}</style>
+
+.chomp{animation:chomp .32s steps(1) infinite}
+@keyframes chomp{50%{opacity:1}}
+.run{animation:chase 9s linear infinite}
+@keyframes chase{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(820px)}}
+.flee{animation:escape 9s linear infinite}
+@keyframes escape{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(340px)}}
+.m0{animation:catch0 9s linear infinite}@keyframes catch0{0%,34.66666666666667%{opacity:1;transform:scale(1)}37.66666666666667%,100%{opacity:0;transform:scale(.05)}}.m1{animation:catch1 9s linear infinite}@keyframes catch1{0%,49.0%{opacity:1;transform:scale(1)}52.0%,100%{opacity:0;transform:scale(.05)}}.m2{animation:catch2 9s linear infinite}@keyframes catch2{0%,63.333333333333336%{opacity:1;transform:scale(1)}66.33333333333334%,100%{opacity:0;transform:scale(.05)}}.m3{animation:catch3 9s linear infinite}@keyframes catch3{0%,77.66666666666667%{opacity:1;transform:scale(1)}80.66666666666667%,100%{opacity:0;transform:scale(.05)}}}</style>
 <defs><clipPath id="typing"><rect class="type" x="40" y="16" width="360" height="40"/></clipPath></defs>
 <text clip-path="url(#typing)" x="40" y="44" font-size="21" fill="#ffda81">[ OK ] Arch Linux ready</text>
 <text x="36" y="121" font-weight="bold" font-size="64" letter-spacing="-3">RifkyAlFareza</text>
@@ -50,26 +53,30 @@
 <path d="M46 274H915" stroke="#487593" stroke-dasharray="4 14" stroke-width="4"/>
 <g transform="translate(0 274)"><g class="flee"><g transform="translate(250 0)"><g class="m0">
 <g class="hop" style="animation-delay:-0.0s">
-<path fill="#ff8998" stroke="#051a32" stroke-width="2" d="M-23 -26L-9 -17H9L23 -26L20 -8L26 5L20 18H12V23H4V18H-4V23H-12V18H-20L-26 5L-20 -8Z"/>
-<path fill="#071d32" d="M-13 -12H-6V-7H-13ZM6 -12H13V-7H6Z"/>
-<text y="14" text-anchor="middle" font-weight="bold" font-size="23" style="stroke:none;fill:#03192d">S</text>
+<path fill="#ef0010" d="M-24 26V-4H-20V-16H-16V-20H-8V-24H8V-20H16V-16H20V-4H24V26H20V22H16V18H12V22H8V26H4V20H-4V26H-8V22H-12V18H-16V22H-20V26Z"/>
+<path fill="white" d="M-17 -12H-13V-15H-5V-12H-2V-2H-5V1H-13V-2H-17Z M3 -12H7V-15H15V-12H18V-2H15V1H7V-2H3Z"/>
+<path fill="#075bb8" d="M-17 -9H-9V-2H-17ZM3 -9H11V-2H3Z"/>
+<text y="18" text-anchor="middle" font-weight="bold" font-size="21" style="stroke:#03192d;stroke-width:3;fill:white">S</text>
 </g></g></g><g transform="translate(336 0)"><g class="m1">
 <g class="hop" style="animation-delay:-0.15s">
-<path fill="#65d7ff" stroke="#051a32" stroke-width="2" d="M-23 -26L-9 -17H9L23 -26L20 -8L26 5L20 18H12V23H4V18H-4V23H-12V18H-20L-26 5L-20 -8Z"/>
-<path fill="#071d32" d="M-13 -12H-6V-7H-13ZM6 -12H13V-7H6Z"/>
-<text y="14" text-anchor="middle" font-weight="bold" font-size="23" style="stroke:none;fill:#03192d">U</text>
+<path fill="#0aade1" d="M-24 26V-4H-20V-16H-16V-20H-8V-24H8V-20H16V-16H20V-4H24V26H20V22H16V18H12V22H8V26H4V20H-4V26H-8V22H-12V18H-16V22H-20V26Z"/>
+<path fill="white" d="M-17 -12H-13V-15H-5V-12H-2V-2H-5V1H-13V-2H-17Z M3 -12H7V-15H15V-12H18V-2H15V1H7V-2H3Z"/>
+<path fill="#075bb8" d="M-17 -9H-9V-2H-17ZM3 -9H11V-2H3Z"/>
+<text y="18" text-anchor="middle" font-weight="bold" font-size="21" style="stroke:#03192d;stroke-width:3;fill:white">U</text>
 </g></g></g><g transform="translate(422 0)"><g class="m2">
 <g class="hop" style="animation-delay:-0.3s">
-<path fill="#bca4ff" stroke="#051a32" stroke-width="2" d="M-23 -26L-9 -17H9L23 -26L20 -8L26 5L20 18H12V23H4V18H-4V23H-12V18H-20L-26 5L-20 -8Z"/>
-<path fill="#071d32" d="M-13 -12H-6V-7H-13ZM6 -12H13V-7H6Z"/>
-<text y="14" text-anchor="middle" font-weight="bold" font-size="23" style="stroke:none;fill:#03192d">D</text>
+<path fill="#ff8900" d="M-24 26V-4H-20V-16H-16V-20H-8V-24H8V-20H16V-16H20V-4H24V26H20V22H16V18H12V22H8V26H4V20H-4V26H-8V22H-12V18H-16V22H-20V26Z"/>
+<path fill="white" d="M-17 -12H-13V-15H-5V-12H-2V-2H-5V1H-13V-2H-17Z M3 -12H7V-15H15V-12H18V-2H15V1H7V-2H3Z"/>
+<path fill="#075bb8" d="M-17 -9H-9V-2H-17ZM3 -9H11V-2H3Z"/>
+<text y="18" text-anchor="middle" font-weight="bold" font-size="21" style="stroke:#03192d;stroke-width:3;fill:white">D</text>
 </g></g></g><g transform="translate(508 0)"><g class="m3">
 <g class="hop" style="animation-delay:-0.44999999999999996s">
-<path fill="#94f7bb" stroke="#051a32" stroke-width="2" d="M-23 -26L-9 -17H9L23 -26L20 -8L26 5L20 18H12V23H4V18H-4V23H-12V18H-20L-26 5L-20 -8Z"/>
-<path fill="#071d32" d="M-13 -12H-6V-7H-13ZM6 -12H13V-7H6Z"/>
-<text y="14" text-anchor="middle" font-weight="bold" font-size="23" style="stroke:none;fill:#03192d">O</text>
+<path fill="#f69eb8" d="M-24 26V-4H-20V-16H-16V-20H-8V-24H8V-20H16V-16H20V-4H24V26H20V22H16V18H12V22H8V26H4V20H-4V26H-8V22H-12V18H-16V22H-20V26Z"/>
+<path fill="white" d="M-17 -12H-13V-15H-5V-12H-2V-2H-5V1H-13V-2H-17Z M3 -12H7V-15H15V-12H18V-2H15V1H7V-2H3Z"/>
+<path fill="#075bb8" d="M-17 -9H-9V-2H-17ZM3 -9H11V-2H3Z"/>
+<text y="18" text-anchor="middle" font-weight="bold" font-size="21" style="stroke:#03192d;stroke-width:3;fill:white">O</text>
 </g></g></g></g>
-<g class="run"><g transform="translate(80 0)"><path fill="#52dfff" d="M-32 -9H-6V-5H-32ZM-42 2H-9V6H-42ZM-30 12H-5V16H-30Z"/>
-<path fill="#ffd474" stroke="#03192d" stroke-width="3" d="M-17 -18H9L23 -8H6V9H-17L-24 0Z"/>
-<path fill="#08233b" d="M-13 -12H6V-3H-13Z"/><path fill="#83faff" d="M-3 -11H3V-4H-3Z"/>
-<path class="jaw" fill="#ffae3f" stroke="#03192d" stroke-width="2" d="M-16 8H12L23 4V13L10 18H-16Z"/></g></g></g></svg>
+<g class="run"><g transform="translate(80 0)"><g fill="#fff600" shape-rendering="crispEdges">
+<path d="M-10 -26H10V-22H18V-18H22V-10H14V-6H4V-2H-6V2H4V6H14V10H22V18H18V22H10V26H-10V22H-18V18H-22V10H-26V-10H-22V-18H-18V-22H-10Z"/>
+<path class="chomp" opacity="0" d="M-8 -3H2V-7H12V-11H22V-10H26V10H22V11H12V7H2V3H-8Z"/>
+</g></g></g></g></svg>
