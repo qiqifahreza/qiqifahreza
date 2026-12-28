@@ -2,6 +2,7 @@ from arcade import projects
 from visuals import refresh
 """Render the profile from public GitHub repositories."""
 from collections import Counter
+from html import escape
 import json
 import os
 from pathlib import Path
@@ -34,11 +35,13 @@ def render(repos):
     counts = Counter(r["language"] for r in public)
     active = sorted((r for r in public if not r["archived"]),
                     key=lambda r: r["pushed_at"], reverse=True)
+    name, badges = refresh(counts, OWNER)
     return (Path("readme.source.md").read_text()
             .replace("{{username}}", OWNER)
             .replace("{{repository}}", REPOSITORY)
-            .replace("{{badges}}", refresh(counts, OWNER))
-            .replace("{{projects}}", projects(active)))
+            .replace("{{badges}}", badges)
+            .replace("{{projects}}", projects(active))
+            .replace("{{display_name}}", escape(name)))
 
 
 if __name__ == "__main__":

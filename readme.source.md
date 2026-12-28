@@ -1,6 +1,6 @@
 <picture>
   <source media="(max-width: 1023px)" srcset="https://raw.githubusercontent.com/{{repository}}/main/.github/assets/mobile-sudo-header.svg?v=inter1">
-  <img src=".github/assets/sudo-header.svg?v=inter1" alt="RifkyAlFareza — Operating systems and software · Contributions over the last 365 days">
+  <img src=".github/assets/sudo-header.svg?v=inter1" alt="{{display_name}} — Operating systems and software · Contributions over the last 365 days">
 </picture>
 
 ## About me

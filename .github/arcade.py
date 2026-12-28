@@ -48,6 +48,14 @@ def pacman():
 </g>'''
 
 
+def title(name, size, space):
+    # Constrain wide names to the gap before the chart or the mobile edge.
+    units = sum(1 if ord(c) > 127 or c in "MWmw@" else
+                .75 if c.isupper() else .6 for c in name)
+    fit = f' textLength="{space}" lengthAdjust="spacingAndGlyphs"' if units*size > space else ""
+    return f'<text font-size="{size}" font-weight="bold" letter-spacing="-1.5"{fit}>{escape(name)}</text>'
+
+
 def header(owner):
     css = """
 .chomp{animation:chomp .32s steps(1) infinite}
@@ -57,10 +65,10 @@ def header(owner):
         f'<g transform="translate({665+i*73} 272)"><g class="hop" style="animation-delay:-{i*.15}s">{ghost(i)}</g></g>'
         for i in range(4)
     )
-    src, values = fetch(owner)
+    src, values, name = fetch(owner)
     avatar, pie = portrait(src), chart(values)
     write("mobile-sudo-header", 640, f'''<g transform="translate(107 109) scale(1.65)">{avatar}</g>
-<text x="217" y="100" font-size="77" font-weight="bold" letter-spacing="-1.5">RifkyAlFareza</text>
+<g transform="translate(217 100)">{title(name, 77, 710)}</g>
 <text x="217" y="161" font-size="38" fill="{BLUE}">Operating Systems &amp; Software</text>
 <g transform="translate(34 192) scale(2.39)">{pie}</g>
 <g transform="translate(0 220)">
@@ -72,7 +80,7 @@ def header(owner):
 <text x="922" y="76" font-size="43" text-anchor="end">Thanks for visiting!</text>
 <rect class="load" x="36" y="102" width="884" height="5" fill="{BLUE}"/>''')
     write("sudo-header", 184, f'''<g transform="translate(68 62)">{avatar}</g>
-<text x="132" y="64" font-weight="bold" font-size="57" letter-spacing="-1.5">RifkyAlFareza</text>
+<g transform="translate(132 64)">{title(name, 57, 420)}</g>
 <text x="133" y="102" font-size="23" fill="{BLUE}">Operating Systems &amp; Software</text>
 <path stroke="#56829a" d="M28 124H934"/>
 <text x="28" y="161" font-size="21" fill="{GOLD}">[qiqi@home ~]$ ./sudo-run<tspan class="pulse" dx="0.24em" font-weight="900">|</tspan></text>
@@ -84,6 +92,7 @@ def header(owner):
     write("footer", 62, f'''<text x="36" y="37" font-size="25" fill="{GOLD}">[qiqi@home ~]$ exit<tspan class="pulse" dx="0.24em" font-weight="900">|</tspan></text>
 <text x="920" y="37" font-size="24" text-anchor="end">Thanks for visiting!</text>
 <rect class="load" x="36" y="49" width="884" height="3" fill="{BLUE}"/>''')
+    return name
 
 
 def projects(active):

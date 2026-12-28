@@ -8,6 +8,7 @@ from urllib.request import urlopen
 
 QUERY = """query($login: String!, $start: DateTime!, $end: DateTime!) {
   user(login: $login) {
+    name
     avatarUrl(size: 240)
     contributionsCollection(from: $start, to: $end) {
       totalCommitContributions
@@ -35,7 +36,8 @@ def fetch(owner):
     total = data["contributionCalendar"]["totalContributions"]
     commits = data["totalCommitContributions"]
     prs = data["totalPullRequestContributions"]
-    return avatar, (commits, prs, total - commits - prs)
+    name = " ".join((user["name"] or "").split()) or owner
+    return avatar, (commits, prs, total - commits - prs), name
 
 
 def portrait(src):

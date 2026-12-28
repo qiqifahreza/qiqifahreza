@@ -35,11 +35,11 @@ class Profile(HTMLParser):
             raise ValueError("Incomplete GitHub profile data")
         today = datetime.now(ZoneInfo("Asia/Jakarta")).date()
         days = calendar_window(self.days, today)
-        header(owner)
+        name = header(owner)
         stats(days, counts, calendar(days), calendar(days, mobile=True))
         badges = [(src, name.removeprefix("Achievement: ")) for src, name in self.badges.values()]
         panel(badges)
-        return ", ".join(label for _, label in badges)
+        return name, ", ".join(label for _, label in badges)
 
 
 def refresh(counts, owner):
