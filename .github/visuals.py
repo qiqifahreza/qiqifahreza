@@ -1,3 +1,4 @@
+from panels import panel, tools
 from datetime import date
 from html import escape
 from html.parser import HTMLParser
@@ -31,10 +32,10 @@ class Profile(HTMLParser):
         if len(self.days) < 350 or not self.badges:
             raise ValueError("Incomplete GitHub profile data")
         calendar(self.days)
-        return "\n".join(
-            f'<a href="https://github.com/qiqifahreza?achievement={slug}&amp;tab=achievements">'
-            f'<img src="{src}" width="96" alt="{name}" title="{name}"></a>'
-            for slug, (src, name) in self.badges.items())
+        badges = [(src, name.removeprefix("Achievement: ")) for src, name in self.badges.values()]
+        panel(badges, awards=True)
+        tools()
+        return ", ".join(label for _, label in badges)
 
 
 def refresh():

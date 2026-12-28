@@ -29,6 +29,7 @@ def chart(counts):
     height = 115 + 46 * ((len(counts) + 2) // 3)
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="{height}" '
            f'viewBox="0 0 960 {height}" font-family="monospace" font-size="19" fill="#fff4dd">',
+           '<style>@media(prefers-reduced-motion:no-preference){circle{animation:glow 3s ease-in-out infinite}@keyframes glow{50%{opacity:.45;r:6px}}}</style>',
            '<rect width="100%" height="100%" rx="16" fill="#091b2b"/>',
            f'<text x="32" y="40">~/languages   •   {total} repositories</text>']
     x = 32
@@ -37,7 +38,7 @@ def chart(counts):
         width = 896 * n / total
         left, y = 32 + i % 3 * 302, 131 + i // 3 * 46
         svg.extend([f'<rect x="{x:.2f}" y="62" width="{width:.2f}" height="20" fill="{color}"/>',
-                    f'<circle cx="{left+8}" cy="{y-6}" r="8" fill="{color}"/>',
+                    f'<circle style="animation-delay:-{i*.4:.1f}s" cx="{left+8}" cy="{y-6}" r="8" fill="{color}"/>',
                     f'<text x="{left+28}" y="{y}">{escape(lang)}</text>',
                     f'<text x="{left+268}" y="{y}" text-anchor="end" fill="{color}">{n/total:.1%}</text>'])
         x += width
