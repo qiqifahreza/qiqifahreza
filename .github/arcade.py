@@ -15,7 +15,7 @@ MOTION = """
 @keyframes bite{to{transform:translateY(-12px)}}
 .hop{animation:hop .48s ease-in-out infinite alternate}
 @keyframes hop{to{transform:translateY(-6px)}}
-.load{transform-box:fill-box;transform-origin:left;animation:load 8s ease-out infinite}
+.load{transform-box:fill-box;transform-origin:left;animation:load 5s ease-out infinite}
 @keyframes load{0%{transform:scaleX(.02)}24%,100%{transform:scaleX(1)}}
 """
 
@@ -61,7 +61,7 @@ def header():
 <text x="40" y="164" font-size="23" fill="{BLUE}">Arch Linux / Systems &amp; Software</text>
 <text x="40" y="210" font-size="21" fill="{GOLD}">[qiqi@arch ~]$ ./sudo-run</text>
 <rect class="pulse" x="366" y="192" width="12" height="21" fill="{GOLD}"/>
-<rect x="522" y="226" width="416" height="88" rx="20" fill="#04192e" stroke="{GOLD}" stroke-width="2"/>
+<ellipse cx="730" cy="270" rx="317" ry="93" fill="url(#stage)"/>
 <g transform="translate(570 270) scale(1.12)">{pacman()}</g>
 <path class="pulse" d="M611 270h17" stroke="{GOLD}" stroke-width="5" stroke-dasharray="5 7"/>
 {monsters}''', css, "header")
@@ -168,6 +168,6 @@ def stats(days, counts):
         color = colors[i%len(colors)]
         body += f'''<text x="389" y="{y}" font-size="{min(22,265//len(lang))}">{escape(lang)}</text>
 <rect x="573" y="{y-14}" width="246" height="13" rx="6" fill="#254562"/>
-<rect class="load" x="573" y="{y-14}" width="{246*n/total:.2f}" height="13" rx="6" fill="{color}"/>
+<rect class="load" style="animation-delay:-{i*.12}s" x="573" y="{y-14}" width="{246*n/total:.2f}" height="13" rx="6" fill="{color}"/>
 <text x="924" y="{y}" text-anchor="end" font-size="22" fill="{color}">{n/total:.1%}</text>'''
     write("languages",height,body,".ring{animation:draw 8s ease-out infinite}@keyframes draw{0%{stroke-dashoffset:635}28%,100%{stroke-dashoffset:0}}")

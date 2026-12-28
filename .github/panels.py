@@ -8,9 +8,9 @@ from urllib.request import urlopen
 ASSETS = Path(".github/assets")
 STYLE = """<style>
 @media (prefers-reduced-motion:no-preference){
- .float{animation:float 4s ease-in-out infinite}
- .edge{animation:trace 9s linear infinite}
- .led{animation:pulse 3s ease-in-out infinite}
+ .float{animation:float 2.6s ease-in-out infinite}
+ .edge{animation:trace 5.5s linear infinite}
+ .led{animation:pulse 1.8s ease-in-out infinite}
  @keyframes float{50%{transform:translateY(-5px)}}
  @keyframes trace{to{stroke-dashoffset:-1181.24}}
  @keyframes pulse{50%{opacity:.32}}
@@ -59,7 +59,7 @@ def panel(items, awards=False):
         font = min(21, int((width-34) / (.62 * len(label))))
         out.append(f'''<g transform="translate({x} {y})">
 <{shape} {frame} fill="#102c42" stroke="#e6b953" stroke-width="2"/>
-<{shape} {frame} class="edge" {delay} fill="none" stroke="{accent}" stroke-width="2" stroke-dasharray="36 259.31"/>
+<{shape} {frame} class="edge" {delay} fill="none" stroke="{accent}" stroke-width="3" stroke-dasharray="36 259.31"/>
 <g class="float" {delay}><image x="{-size//2}" y="{18 if awards else 23}" width="{size}" height="{size}" xlink:href="{image}"/></g>
 <text text-anchor="middle" y="{step-60 if awards else 126}" font-size="{font}" fill="#fff4dd">{label}</text></g>''')
         if awards:
