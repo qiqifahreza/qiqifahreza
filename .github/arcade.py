@@ -1,6 +1,7 @@
 """Animated, self-contained SVGs for the profile dashboard."""
 from html import escape
 from pathlib import Path
+from maze import plan
 from batik import FONT, background
 from annual import fetch, portrait, chart
 
@@ -94,34 +95,8 @@ def projects(active):
     return "\n".join(rows)
 
 
-def chase(cells, mobile=False):
-    # Move along grid lines. Use the same clock for the sprites and the cells.
-    route = [(37, 135, 0)]
-    arrivals = {}
-
-    def move(x, y):
-        a, b, distance = route[-1]
-        if (a, b) != (x, y):
-            route.append((x, y, distance + abs(a-x) + abs(b-y)))
-
-    # Sweep each active week from the nearer end. Register every square
-    # on first contact, including those crossed while turning into a week.
-    columns = {}
-    for x, y in cells:
-        columns.setdefault(x, []).append(y)
-    for x, rows in sorted(columns.items()):
-        entry = route[-1][1]
-        move(x, entry)
-        for y in sorted(rows, reverse=entry > (min(rows)+max(rows))/2):
-            move(x, y)
-    move(max(921, route[-1][0]), route[-1][1])
-    targets = set(cells)
-    for (x, y, d), (u, v, end) in zip(route, route[1:]):
-        for k in range(0, end-d+1, 17):
-            point = (x+k if u>x else x, y+k if v>y else y-k if v<y else y)
-            if point in targets:
-                arrivals.setdefault(point, d+k)
-    assert arrivals.keys() == targets
+def chase(cells, columns, mobile=False):
+    route, arrivals = plan(cells, columns)
     distance = route[-1][2]
     duration = distance / 112 + 4
     reset = 100 - 1.5*100/duration
@@ -131,16 +106,17 @@ def chase(cells, mobile=False):
         pct = (1+d/112)*100/duration
         frames.append(f"{pct:.3f}%{{transform:translate({x}px,{y}px)}}")
         if j+1 < len(route):
-            next_y = route[j+1][1]
-            angle = 90 if next_y > y else -90 if next_y < y else 0
+            next_x, next_y, _ = route[j+1]
+            angle = 90 if next_y > y else -90 if next_y < y else 180 if next_x < x else 0
             turns.append(f"{pct:.3f}%{{transform:rotate({angle}deg)}}")
     css = f"""
 .cast{{opacity:0}}
 @media(prefers-reduced-motion:no-preference){{
 .cast{{animation:travel {duration}s linear infinite}}
-@keyframes travel{{0%{{transform:translate(37px,135px);opacity:0}}{50/duration:.3f}%{{opacity:1}}
+@keyframes travel{{0%{{transform:translate({route[0][0]}px,135px);opacity:0}}
+{70/duration:.3f}%{{opacity:0}}{100/duration:.3f}%{{opacity:1}}
 {''.join(frames)}
-{reset:.3f}%{{opacity:1}}100%{{opacity:0;transform:translate({route[-1][0]}px,{route[-1][1]}px)}}}}
+{100-300/duration:.3f}%{{opacity:1}}{100-275/duration:.3f}%,100%{{opacity:0;transform:translate({route[-1][0]}px,135px)}}}}
 .face{{animation:turn {duration}s steps(1) infinite}}
 @keyframes turn{{{''.join(turns)}}}
 .chomp{{animation:chew .24s steps(1) infinite}}
@@ -156,13 +132,14 @@ def chase(cells, mobile=False):
         score.append(f'<text x="228" y="{23+n*32}" font-size="18" text-anchor="end">Eaten  {n} / {len(cells)}</text>')
         if n:
             steps.append(f"{(1+d/112)*100/duration:.3f}%{{transform:translateY(-{32*n}px)}}")
+    steps.append(f"{(reset+100)/2:.3f}%{{transform:translateY(0)}}")
     css += f".score{{animation:count {duration}s steps(1) infinite}}@keyframes count{{{''.join(steps)}100%{{transform:translateY(0)}}}}"
     score.append('</g></svg>')
     if mobile:
         score = ['<g transform="translate(-1460 184) scale(2)">', *score, "</g>"]
-    sprites = [f'<g class="cast"><g class="face"><g transform="scale(.48)">{pacman()}</g></g></g>']
+    sprites = [f'<g class="cast"><g class="face"><g transform="scale(.265)">{pacman()}</g></g></g>']
     for i in range(4):
-        sprites.append(f'<g class="cast" style="animation-delay:{(i+1)*.33}s"><g transform="scale(.54)">{ghost(i)}</g></g>')
+        sprites.append(f'<g class="cast" style="animation-delay:{(i+1)*.22}s"><g transform="scale(.265)">{ghost(i)}</g></g>')
     return '<style>'+css+'}</style>'+''.join(score)+''.join(reversed(sprites))
 
 

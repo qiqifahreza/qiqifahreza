@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['readme.source.md', '.github/profile.py', '.github/visuals.py', '.github/panels.py', '.github/batik.py', '.github/fonts/**', '.github/batik.png', '.github/arcade.py', '.github/annual.py', '.github/workflows/profile.yml']
+    paths: ['readme.source.md', '.github/profile.py', '.github/visuals.py', '.github/panels.py', '.github/batik.py', '.github/fonts/**', '.github/batik.png', '.github/arcade.py', '.github/maze.py', '.github/test_maze.py', '.github/annual.py', '.github/workflows/profile.yml']
 
 permissions:
   contents: write
@@ -17,6 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s .github -p test_maze.py
       - run: python3 .github/profile.py
         env:
           GITHUB_TOKEN: ${{ github.token }}

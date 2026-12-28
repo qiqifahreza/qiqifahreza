@@ -1,3 +1,4 @@
+from maze import draw
 from arcade import chase, header, stats
 from panels import panel
 from datetime import date
@@ -47,7 +48,7 @@ def refresh(counts):
 
 
 def calendar(days, mobile=False):
-    palette = ["#19354a", "#125783", "#1793d1", "#75dbff", "#ffd582"]
+    palette = ["#0c223b", "#127dc2", "#16b4eb", "#88edff", "#ffd582"]
     start = min(days)
     offset = (start.weekday() + 1) % 7
     parts = ['''<text x="30" y="34" font-size="19">qiqi@home ~ $ git log --graph</text>''']
@@ -62,7 +63,7 @@ def calendar(days, mobile=False):
             parts.append(f'<text x="{x}" y="65" font-size="{32 if mobile else 14}" fill="#c8e6ff">{month}</text>')
         y = 77 + 17*row
         tile = f'x="{x}" y="{y}" width="14" height="14" rx="3"'
-        parts.append(f'<rect {tile} fill="{palette[0]}"/>')
+        parts.append(f'<rect {tile} fill="{palette[0]}" stroke="#306080" stroke-width=".65"/>')
         if level:
             parts.append(f'<rect class="dot{len(cells)}" {tile} fill="{palette[level]}"/>')
             cells.append((x+7, y+7))
@@ -73,5 +74,7 @@ def calendar(days, mobile=False):
     if mobile:
         parts[-6] = '<text x="532" y="246" font-size="34">Less</text><text x="840" y="246" font-size="34">More</text>'
         parts[-5:] = [f'<rect x="{640+36*i}" y="220" width="28" height="28" rx="5" fill="{color}"/>' for i, color in enumerate(palette)]
-    parts.append(chase(cells, mobile))
+    columns = week + 1
+    parts.append(draw(columns))
+    parts.append(chase(cells, columns, mobile))
     return "\n".join(parts)
