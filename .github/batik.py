@@ -3,7 +3,7 @@ from base64 import b64encode
 from pathlib import Path
 
 
-FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro', 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif"
+FONT = "'Segoe UI', 'Segoe UI Variable', system-ui, sans-serif"
 
 
 def background(height, kind):

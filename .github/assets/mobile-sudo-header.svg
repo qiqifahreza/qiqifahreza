@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="640"
- viewBox="0 0 960 640" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro', 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif" fill="#fff4da">
+ viewBox="0 0 960 640" font-family="'Segoe UI', 'Segoe UI Variable', system-ui, sans-serif" fill="#fff4da">
 <style>text{font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#051b30;stroke-width:3px;stroke-linejoin:round}</style><g xmlns:xlink="http://www.w3.org/1999/xlink">
 <style>@media(prefers-reduced-motion:no-preference){
 .sweep{animation:shine 3s linear infinite}

@@ -1,6 +1,6 @@
 <picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-sudo-header.svg?v=sf1">
-  <img src=".github/assets/sudo-header.svg?v=sf1" alt="RifkyAlFareza — Operating systems and software · Contributions over the last 365 days">
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-sudo-header.svg?v=segoe1">
+  <img src=".github/assets/sudo-header.svg?v=segoe1" alt="RifkyAlFareza — Operating systems and software · Contributions over the last 365 days">
 </picture>
 
 ## About me
@@ -14,8 +14,8 @@ I work on software engineering and creative development. Right now, I'm learning
 ## Contributions and languages
 
 <picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-sudo-calendar.svg?v=sf1">
-  <img src=".github/assets/sudo-calendar.svg?v=sf1" alt="A year of GitHub contributions with Pac-Man eating active squares as four SUDO ghosts follow, active days and language breakdown">
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-sudo-calendar.svg?v=segoe1">
+  <img src=".github/assets/sudo-calendar.svg?v=segoe1" alt="A year of GitHub contributions with Pac-Man eating active squares as four SUDO ghosts follow, active days and language breakdown">
 </picture>
 
 <sub>Each public repository with a detected language counts once. Forks and this profile are excluded. [Updated daily](https://github.com/qiqifahreza/qiqifahreza/actions/workflows/profile.yml).</sub>
@@ -23,8 +23,8 @@ I work on software engineering and creative development. Right now, I'm learning
 ## Tools and achievements
 
 <picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-tools.svg?v=sf1">
-  <img src=".github/assets/tools.svg?v=sf1" alt="Linux, Debian, Android, Bash, PowerShell, Kotlin, Java, Python, TypeScript and Git. GitHub achievements: {{badges}}">
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-tools.svg?v=segoe1">
+  <img src=".github/assets/tools.svg?v=segoe1" alt="Linux, Debian, Android, Bash, PowerShell, Kotlin, Java, Python, TypeScript and Git. GitHub achievements: {{badges}}">
 </picture>
 
 [View my GitHub achievements →](https://github.com/qiqifahreza?tab=achievements)
@@ -40,6 +40,6 @@ I work on software engineering and creative development. Right now, I'm learning
 **[Browse all repositories →](https://github.com/qiqifahreza?tab=repositories)**
 
 <picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-footer.svg?v=sf1">
-  <img src=".github/assets/footer.svg?v=sf1" alt="Thanks for visiting">
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-footer.svg?v=segoe1">
+  <img src=".github/assets/footer.svg?v=segoe1" alt="Thanks for visiting">
 </picture>

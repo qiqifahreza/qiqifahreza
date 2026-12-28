@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
- width="960" height="1622" viewBox="0 0 960 1622" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro', 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif" fill="#fff4dd">
+ width="960" height="1622" viewBox="0 0 960 1622" font-family="'Segoe UI', 'Segoe UI Variable', system-ui, sans-serif" fill="#fff4dd">
 <style>
 @media (prefers-reduced-motion:no-preference){
  .float{animation:float 2.6s ease-in-out infinite}
