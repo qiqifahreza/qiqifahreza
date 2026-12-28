@@ -90,9 +90,11 @@ def header():
 
 
 def projects(active):
-    rows = ["| Repository | Primary language | Last push (UTC) |", "| :--- | :--- | ---: |"]
+    rows = ["| Repository | Last push (UTC) |", "| :--- | ---: |"]
     for repo in active[:5]:
-        rows.append(f"| **[{repo['name']}]({repo['html_url']})** | `{repo['language']}` | {repo['pushed_at'][:10]} |")
+        # Allow long identifiers to wrap within a narrow GitHub profile column.
+        name = repo["name"].replace("_", "_&#8203;").replace("-", "-&#8203;")
+        rows.append(f"| **[{name}]({repo['html_url']})**<br>`{repo['language']}` | {repo['pushed_at'][:10]} |")
     return "\n".join(rows)
 
 

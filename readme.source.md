@@ -5,7 +5,9 @@
 
 ## About me
 
-I'm **Mochamad Rifki Al Farizi**. I explore how operating systems work by building tools for the terminal. I experiment with Android and Debian to answer one question.
+I'm **Mochamad Rifki Al Farizi**, or **Qiqi**. I'm from Gresik, Indonesia, and I've been studying Informatics at Universitas Internasional Semen Indonesia (UISI) since 2025.
+
+I work on software engineering and creative development. Right now, I'm learning how operating systems work by building terminal tools and running Debian on Android.
 
 > *How much of my Linux desktop can I bring to a phone?*
 
@@ -20,10 +22,12 @@ I'm **Mochamad Rifki Al Farizi**. I explore how operating systems work by buildi
 
 ## Tools and achievements
 
-<a href="https://github.com/qiqifahreza?tab=achievements"><picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-tools.svg">
+<picture>
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-tools.svg?v=phone2">
   <img src=".github/assets/tools.svg?v=compact6" alt="Linux, Debian, Android, Bash, PowerShell, Kotlin, Java, Python, TypeScript and Git. GitHub achievements: {{badges}}">
-</picture></a>
+</picture>
+
+[View my GitHub achievements →](https://github.com/qiqifahreza?tab=achievements)
 
 - **Linux and Android** — I work with shell sessions, Debian services, and graphical Linux apps on Android.
 - **Automation** — I write shell and PowerShell scripts and use GitHub Actions to keep this profile up to date.

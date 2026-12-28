@@ -5,7 +5,9 @@
 
 ## About me
 
-I'm **Mochamad Rifki Al Farizi**. I explore how operating systems work by building tools for the terminal. I experiment with Android and Debian to answer one question.
+I'm **Mochamad Rifki Al Farizi**, or **Qiqi**. I'm from Gresik, Indonesia, and I've been studying Informatics at Universitas Internasional Semen Indonesia (UISI) since 2025.
+
+I work on software engineering and creative development. Right now, I'm learning how operating systems work by building terminal tools and running Debian on Android.
 
 > *How much of my Linux desktop can I bring to a phone?*
 
@@ -20,10 +22,12 @@ I'm **Mochamad Rifki Al Farizi**. I explore how operating systems work by buildi
 
 ## Tools and achievements
 
-<a href="https://github.com/qiqifahreza?tab=achievements"><picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-tools.svg">
+<picture>
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-tools.svg?v=phone2">
   <img src=".github/assets/tools.svg?v=compact6" alt="Linux, Debian, Android, Bash, PowerShell, Kotlin, Java, Python, TypeScript and Git. GitHub achievements: Quickdraw, YOLO, Pull Shark">
-</picture></a>
+</picture>
+
+[View my GitHub achievements →](https://github.com/qiqifahreza?tab=achievements)
 
 - **Linux and Android** — I work with shell sessions, Debian services, and graphical Linux apps on Android.
 - **Automation** — I write shell and PowerShell scripts and use GitHub Actions to keep this profile up to date.
@@ -31,13 +35,13 @@ I'm **Mochamad Rifki Al Farizi**. I explore how operating systems work by buildi
 
 ## Recently updated projects
 
-| Repository | Primary language | Last push (UTC) |
-| :--- | :--- | ---: |
-| **[ScaraLinterm](https://github.com/qiqifahreza/ScaraLinterm)** | `Kotlin` | 2026-12-28 |
-| **[hmif-profile](https://github.com/qiqifahreza/hmif-profile)** | `TypeScript` | 2026-12-24 |
-| **[nusantara_champions](https://github.com/qiqifahreza/nusantara_champions)** | `Dart` | 2026-12-20 |
-| **[loq-vantage](https://github.com/qiqifahreza/loq-vantage)** | `Python` | 2026-11-26 |
-| **[qiqi-about-potofolio](https://github.com/qiqifahreza/qiqi-about-potofolio)** | `TypeScript` | 2026-11-22 |
+| Repository | Last push (UTC) |
+| :--- | ---: |
+| **[ScaraLinterm](https://github.com/qiqifahreza/ScaraLinterm)**<br>`Kotlin` | 2026-12-28 |
+| **[hmif-&#8203;profile](https://github.com/qiqifahreza/hmif-profile)**<br>`TypeScript` | 2026-12-24 |
+| **[nusantara_&#8203;champions](https://github.com/qiqifahreza/nusantara_champions)**<br>`Dart` | 2026-12-20 |
+| **[loq-&#8203;vantage](https://github.com/qiqifahreza/loq-vantage)**<br>`Python` | 2026-11-26 |
+| **[qiqi-&#8203;about-&#8203;potofolio](https://github.com/qiqifahreza/qiqi-about-potofolio)**<br>`TypeScript` | 2026-11-22 |
 
 **[Browse all repositories →](https://github.com/qiqifahreza?tab=repositories)**
 
