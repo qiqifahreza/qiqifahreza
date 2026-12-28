@@ -56,14 +56,14 @@ def header():
         for i in range(4)
     )
     write("sudo-header", 332, f'''<text x="36" y="121" font-weight="bold" font-size="64" letter-spacing="-3">RifkyAlFareza</text>
-<text x="40" y="164" font-size="23" fill="{BLUE}">Arch Linux / Systems &amp; Software</text>
-<text x="40" y="210" font-size="21" fill="{GOLD}">[qiqi@arch ~]$ ./sudo-run</text>
+<text x="40" y="164" font-size="23" fill="{BLUE}">Operating Systems &amp; Software</text>
+<text x="40" y="210" font-size="21" fill="{GOLD}">[qiqi@home ~]$ ./sudo-run</text>
 <rect class="pulse" x="366" y="192" width="12" height="21" fill="{GOLD}"/>
 <g transform="translate(722 289) scale(.58) translate(-538 -270)">
 <g transform="translate(570 270) scale(1.12)">{pacman()}</g>
 <path class="pulse" d="M611 270h17" stroke="{GOLD}" stroke-width="5" stroke-dasharray="5 7"/>
 {monsters}</g>''', css, "header")
-    write("footer", 94, f'''<text x="36" y="56" font-size="25" fill="{GOLD}">[qiqi@arch ~]$ exit</text>
+    write("footer", 94, f'''<text x="36" y="56" font-size="25" fill="{GOLD}">[qiqi@home ~]$ exit</text>
 <rect class="pulse" x="336" y="36" width="12" height="23" fill="{BLUE}"/>
 <text x="920" y="56" font-size="24" text-anchor="end">Thanks for visiting!</text>
 <rect class="load" x="36" y="73" width="884" height="3" fill="{BLUE}"/>''')

@@ -55,7 +55,7 @@ def calendar(days):
     offset = (start.weekday() + 1) % 7
     parts = ['''<svg xmlns="http://www.w3.org/2000/svg" width="960" height="248" viewBox="0 0 960 248" font-family="monospace" fill="#f9dfa6">
 ''', background(248, "chart"), '''
-<text x="30" y="34" font-size="19">qiqi@arch ~ $ git log --graph</text>''']
+<text x="30" y="34" font-size="19">qiqi@home ~ $ git log --graph</text>''']
     cells = []
     for day, level in sorted(days.items()):
         week, row = divmod((day-start).days + offset, 7)

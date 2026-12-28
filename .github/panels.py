@@ -40,9 +40,6 @@ def panel(items, awards=False):
 <text x="56" y="42" font-size="21" fill="#fff1d4">~/{name}</text>''']
     if awards:
         out.append(f'<text x="930" y="42" text-anchor="end" fill="{accent}" font-size="19">{len(items):02} unlocked</text>')
-    else:
-        logo = png("https://archlinux.org/static/logos/archlinux-logo-light-90dpi.png")
-        out.append(f'<image x="790" y="11" width="140" height="46" xlink:href="{logo}"/>')
     with ThreadPoolExecutor(max_workers=4) as pool:
         images = list(pool.map(png, [url for url, label in items]))
     for i, ((url, label), image) in enumerate(zip(items, images)):
