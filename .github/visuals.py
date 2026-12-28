@@ -30,24 +30,24 @@ class Profile(HTMLParser):
                 raise ValueError("Unexpected badge name")
             self.badges[self.slug] = (src, escape(a["alt"]))
 
-    def render(self, counts):
+    def render(self, counts, owner):
         if len(self.days) < 350 or not self.badges:
             raise ValueError("Incomplete GitHub profile data")
         today = datetime.now(ZoneInfo("Asia/Jakarta")).date()
         days = calendar_window(self.days, today)
-        header()
+        header(owner)
         stats(days, counts, calendar(days), calendar(days, mobile=True))
         badges = [(src, name.removeprefix("Achievement: ")) for src, name in self.badges.values()]
         panel(badges)
         return ", ".join(label for _, label in badges)
 
 
-def refresh(counts):
+def refresh(counts, owner):
     profile = Profile()
-    for path in ["qiqifahreza?tab=achievements", "users/qiqifahreza/contributions"]:
+    for path in [f"{owner}?tab=achievements", f"users/{owner}/contributions"]:
         with urlopen("https://github.com/" + path, timeout=30) as page:
             profile.feed(page.read().decode())
-    return profile.render(counts)
+    return profile.render(counts, owner)
 
 
 def calendar_window(raw, today):

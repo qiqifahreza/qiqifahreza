@@ -5,7 +5,7 @@
 
 ## About me
 
-I'm **Mochamad Rifki Al Farizi**, or **Qiqi**. I'm from Gresik, Indonesia, and I've been studying Informatics at Universitas Internasional Semen Indonesia (UISI) since 2025.
+Hi, I'm **[@qiqifahreza](https://github.com/qiqifahreza)**, an Informatics student from Gresik, Indonesia. I've been studying at Universitas Internasional Semen Indonesia (UISI) since 2025.
 
 I work on software engineering and creative development. Right now, I'm learning how operating systems work by building terminal tools and running Debian on Android.
 

@@ -6,8 +6,8 @@ from math import cos, sin, tau
 import subprocess
 from urllib.request import urlopen
 
-QUERY = """query($start: DateTime!, $end: DateTime!) {
-  user(login: "qiqifahreza") {
+QUERY = """query($login: String!, $start: DateTime!, $end: DateTime!) {
+  user(login: $login) {
     avatarUrl(size: 240)
     contributionsCollection(from: $start, to: $end) {
       totalCommitContributions
@@ -18,11 +18,11 @@ QUERY = """query($start: DateTime!, $end: DateTime!) {
 }"""
 
 
-def fetch():
+def fetch(owner):
     now = datetime.now(timezone.utc)
     start = now.date() - timedelta(days=364)
     raw = subprocess.check_output([
-        "gh", "api", "graphql", "-f", "query=" + QUERY,
+        "gh", "api", "graphql", "-f", "query=" + QUERY, "-f", "login=" + owner,
         "-f", f"start={start}T00:00:00Z", "-f", now.strftime("end=%Y-%m-%dT%H:%M:%SZ")
     ])
     user = json.loads(raw)["data"]["user"]

@@ -48,7 +48,7 @@ def pacman():
 </g>'''
 
 
-def header():
+def header(owner):
     css = """
 .chomp{animation:chomp .32s steps(1) infinite}
 @keyframes chomp{50%{opacity:1}}
@@ -57,7 +57,7 @@ def header():
         f'<g transform="translate({665+i*73} 272)"><g class="hop" style="animation-delay:-{i*.15}s">{ghost(i)}</g></g>'
         for i in range(4)
     )
-    src, values = fetch()
+    src, values = fetch(owner)
     avatar, pie = portrait(src), chart(values)
     write("mobile-sudo-header", 640, f'''<g transform="translate(107 109) scale(1.65)">{avatar}</g>
 <text x="217" y="100" font-size="77" font-weight="bold" letter-spacing="-1.5">RifkyAlFareza</text>
