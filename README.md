@@ -1,4 +1,4 @@
-![RifkyAlFareza — Operating systems + software](.github/assets/sudo-header.svg?v=gold2)
+![RifkyAlFareza — Operating systems + software](.github/assets/sudo-header.svg?v=batik3)
 
 ## About me
 
@@ -8,11 +8,11 @@ I'm **Mochamad Rifki Al Farizi**. I use **Arch Linux** every day and explore how
 
 ## Contributions · `SUDO chase`
 
-![A year of GitHub contributions with Pac-Man eating active squares as four SUDO ghosts follow](.github/assets/sudo-calendar.svg?v=gold2)
+![A year of GitHub contributions with Pac-Man eating active squares as four SUDO ghosts follow](.github/assets/sudo-calendar.svg?v=batik3)
 
 ## Tools and skills
 
-[![Arch Linux, Linux, Debian, Android, Bash, PowerShell, Kotlin, Java, Python, TypeScript and Git](.github/assets/tools.svg?v=gold2)](https://archlinux.org/)
+[![Arch Linux, Linux, Debian, Android, Bash, PowerShell, Kotlin, Java, Python, TypeScript and Git](.github/assets/tools.svg?v=batik3)](https://archlinux.org/)
 
 - **Linux and Android** — I work with shell sessions, Debian services, and graphical Linux apps on Android.
 - **Automation** — I write shell and PowerShell scripts and use GitHub Actions to keep this profile up to date.
@@ -20,7 +20,7 @@ I'm **Mochamad Rifki Al Farizi**. I use **Arch Linux** every day and explore how
 
 ## GitHub achievements
 
-[![Quickdraw, YOLO, Pull Shark](.github/assets/achievements.svg?v=gold2)](https://github.com/qiqifahreza?tab=achievements)
+[![Quickdraw, YOLO, Pull Shark](.github/assets/achievements.svg?v=batik3)](https://github.com/qiqifahreza?tab=achievements)
 
 ## Recently updated projects
 
@@ -36,8 +36,8 @@ I'm **Mochamad Rifki Al Farizi**. I use **Arch Linux** every day and explore how
 
 ## Activity and languages
 
-![Active days and primary languages across public repositories](.github/assets/languages.svg?v=gold2)
+![Active days and primary languages across public repositories](.github/assets/languages.svg?v=batik3)
 
 <sub>Each public repository with a detected language counts once. Forks and this profile are excluded. [Updated daily](https://github.com/qiqifahreza/qiqifahreza/actions/workflows/profile.yml).</sub>
 
-![Thanks for visiting](.github/assets/footer.svg?v=gold2)
+![Thanks for visiting](.github/assets/footer.svg?v=batik3)

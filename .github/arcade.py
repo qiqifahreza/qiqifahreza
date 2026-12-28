@@ -61,7 +61,6 @@ def header():
 <text x="40" y="164" font-size="23" fill="{BLUE}">Arch Linux / Systems &amp; Software</text>
 <text x="40" y="210" font-size="21" fill="{GOLD}">[qiqi@arch ~]$ ./sudo-run</text>
 <rect class="pulse" x="366" y="192" width="12" height="21" fill="{GOLD}"/>
-<ellipse cx="730" cy="270" rx="317" ry="93" fill="url(#stage)"/>
 <g transform="translate(570 270) scale(1.12)">{pacman()}</g>
 <path class="pulse" d="M611 270h17" stroke="{GOLD}" stroke-width="5" stroke-dasharray="5 7"/>
 {monsters}''', css, "header")
