@@ -35,7 +35,7 @@
 <feOffset in="soft" dy="3" result="shadow"/>
 <feMerge><feMergeNode in="shadow"/><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
 </filter>
-<linearGradient id="shade"><stop stop-color="#03192d" stop-opacity=".98"/><stop offset=".42" stop-color="#03192d" stop-opacity=".92"/><stop offset=".78" stop-color="#03192d" stop-opacity="0"/></linearGradient>
+<linearGradient id="shade"><stop stop-color="#03192d" stop-opacity=".74"/><stop offset=".28" stop-color="#03192d" stop-opacity=".62"/><stop offset=".62" stop-color="#03192d" stop-opacity=".30"/><stop offset="1" stop-color="#03192d" stop-opacity=".04"/></linearGradient>
 </defs>
 <g clip-path="url(#panel)">
 <rect width="960" height="332" fill="url(#metal)"/>
