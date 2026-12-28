@@ -1,3 +1,4 @@
+from batik import background, header
 from visuals import refresh
 """Render the profile from public GitHub repositories."""
 from collections import Counter
@@ -24,13 +25,13 @@ def repositories():
 def chart(counts):
     from html import escape
     total = sum(counts.values())
-    colors = ['#1793d1', '#ffd582', '#b59aff', '#ff80ae', '#86bcff', '#f9de85',
+    colors = ['#58c7ff', '#ffd582', '#b59aff', '#ff80ae', '#86bcff', '#f9de85',
               '#93de83', '#eb91ff', '#65cde9']
     height = 115 + 46 * ((len(counts) + 2) // 3)
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="{height}" '
            f'viewBox="0 0 960 {height}" font-family="monospace" font-size="19" fill="#fff4dd">',
            '<style>@media(prefers-reduced-motion:no-preference){circle{animation:glow 3s ease-in-out infinite}@keyframes glow{50%{opacity:.45;r:6px}}}</style>',
-           '<rect width="100%" height="100%" rx="16" fill="#091b2b"/>',
+           background(height, "chart"),
            f'<text x="32" y="40">~/languages   •   {total} repositories</text>']
     x = 32
     for i, (lang, n) in enumerate(sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))):
@@ -51,6 +52,7 @@ def render(repos):
     if not public:
         raise ValueError("No public language data")
     counts = Counter(r["language"] for r in public)
+    header()
     chart(counts)
     active = sorted((r for r in public if not r["archived"]),
                     key=lambda r: r["pushed_at"], reverse=True)

@@ -1,3 +1,4 @@
+from batik import background
 from panels import panel, tools
 from datetime import date
 from html import escape
@@ -59,18 +60,18 @@ def calendar(days):
 }
 </style>
 <defs><linearGradient id="trail"><stop stop-color="#32caff" stop-opacity="0"/><stop offset="1" stop-color="#32caff" stop-opacity=".4"/></linearGradient></defs>
-<rect width="960" height="248" rx="15" fill="#091b2b"/>
+''', background(248, "chart"), '''
 <text x="30" y="34" font-size="19">qiqi@arch ~ $ git log --graph</text>''']
     for day, level in sorted(days.items()):
         week, row = divmod((day-start).days + offset, 7)
         x = 30 + week * 17
         if day.day == 1 and x < 916:
             month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[day.month-1]
-            parts.append(f'<text x="{x}" y="65" font-size="14" fill="#94bdd2">{month}</text>')
+            parts.append(f'<text x="{x}" y="65" font-size="14" fill="#c8e6ff">{month}</text>')
         parts.append(f'<rect x="{x}" y="{77+17*row}" width="14" height="14" rx="3" fill="{palette[level]}"/>')
     parts.append('''<g class="scan"><rect x="-55" y="75" width="80" height="120" fill="url(#trail)"/>
 <path d="M25 74V196" stroke="#ffda86" stroke-width="3"/><path d="M20 199h10l-5 6Z"/></g>
-<text x="30" y="226" font-size="15" fill="#94bdd2">Sun → Sat</text>
+<text x="30" y="226" font-size="15" fill="#c8e6ff">Sun → Sat</text>
 <text x="685" y="226" font-size="15">Less</text><text x="873" y="226" font-size="15">More</text>''')
     for i, color in enumerate(palette):
         parts.append(f'<rect x="{762+20*i}" y="213" width="14" height="14" rx="3" fill="{color}"/>')

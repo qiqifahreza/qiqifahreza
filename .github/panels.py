@@ -1,3 +1,4 @@
+from batik import background
 """Self-contained SVG panels for GitHub's image renderer."""
 from base64 import b64encode
 from concurrent.futures import ThreadPoolExecutor
@@ -11,7 +12,7 @@ STYLE = """<style>
  .edge{animation:trace 9s linear infinite}
  .led{animation:pulse 3s ease-in-out infinite}
  @keyframes float{50%{transform:translateY(-5px)}}
- @keyframes trace{to{stroke-dashoffset:-1200}}
+ @keyframes trace{to{stroke-dashoffset:-1181.24}}
  @keyframes pulse{50%{opacity:.32}}
 }
 </style>"""
@@ -26,7 +27,7 @@ def png(url):
 
 
 def panel(items, awards=False):
-    cols, step, size = (3, 184, 112) if awards else (5, 128, 64)
+    cols, step, size = (3, 184, 112) if awards else (5, 150, 58)
     rows = (len(items) + cols - 1) // cols
     height = rows * step + 90
     name = "achievements" if awards else "tools"
@@ -34,7 +35,7 @@ def panel(items, awards=False):
     out = [f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
  width="960" height="{height}" viewBox="0 0 960 {height}" font-family="monospace">
 {STYLE}
-<rect width="960" height="{height}" rx="16" fill="#091b2b"/>
+{background(height, name)}
 <circle class="led" cx="36" cy="35" r="6" fill="{accent}"/>
 <text x="56" y="42" font-size="21" fill="#fff1d4">~/{name}</text>''']
     if awards:
@@ -51,13 +52,16 @@ def panel(items, awards=False):
         x = 480 + (col - (count - 1) / 2) * width
         y = 66 + row * step
         frame = f'x="{-width//2+6}" y="0" width="{width-12}" height="{step-12}" rx="13"'
+        shape = "rect" if awards else "circle"
+        if not awards:
+            frame = 'cx="0" cy="50" r="47"'
         delay = f'style="animation-delay:-{i*.47:.2f}s"'
         font = min(21, int((width-34) / (.62 * len(label))))
         out.append(f'''<g transform="translate({x} {y})">
-<rect {frame} fill="#102c42" stroke="#215070"/>
-<rect {frame} class="edge" {delay} fill="none" stroke="{accent}" stroke-width="2" stroke-dasharray="32 268"/>
-<g class="float" {delay}><image x="{-size//2}" y="{18 if awards else 12}" width="{size}" height="{size}" xlink:href="{image}"/></g>
-<text text-anchor="middle" y="{step-29}" font-size="{font}" fill="#fff4dd">{label}</text></g>''')
+<{shape} {frame} fill="#102c42" stroke="#e6b953" stroke-width="2"/>
+<{shape} {frame} class="edge" {delay} fill="none" stroke="{accent}" stroke-width="2" stroke-dasharray="36 259.31"/>
+<g class="float" {delay}><image x="{-size//2}" y="{18 if awards else 23}" width="{size}" height="{size}" xlink:href="{image}"/></g>
+<text text-anchor="middle" y="{step-29 if awards else 126}" font-size="{font}" fill="#fff4dd">{label}</text></g>''')
     (ASSETS / f"{name}.svg").write_text("\n".join(out + ["</svg>"]))
 
 
