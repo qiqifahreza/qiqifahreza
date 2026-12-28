@@ -1,5 +1,5 @@
 <picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-sudo-header.svg?v=inter1">
+  <source media="(max-width: 1023px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-sudo-header.svg?v=inter1">
   <img src=".github/assets/sudo-header.svg?v=inter1" alt="RifkyAlFareza — Operating systems and software · Contributions over the last 365 days">
 </picture>
 
@@ -14,7 +14,7 @@ I work on software engineering and creative development. Right now, I'm learning
 ## Contributions and languages
 
 <picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-sudo-calendar.svg?v=inter1">
+  <source media="(max-width: 1023px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-sudo-calendar.svg?v=inter1">
   <img src=".github/assets/sudo-calendar.svg?v=inter1" alt="A year of GitHub contributions with Pac-Man eating active squares as four SUDO ghosts follow, active days and language breakdown">
 </picture>
 
@@ -23,7 +23,7 @@ I work on software engineering and creative development. Right now, I'm learning
 ## Tools and achievements
 
 <picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-tools.svg?v=inter1">
+  <source media="(max-width: 1023px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-tools.svg?v=inter1">
   <img src=".github/assets/tools.svg?v=inter1" alt="Linux, Debian, Android, Bash, PowerShell, Kotlin, Java, Python, TypeScript and Git. GitHub achievements: Quickdraw, YOLO, Pull Shark">
 </picture>
 
@@ -46,6 +46,6 @@ I work on software engineering and creative development. Right now, I'm learning
 **[Browse all repositories →](https://github.com/qiqifahreza?tab=repositories)**
 
 <picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-footer.svg?v=inter1">
+  <source media="(max-width: 1023px)" srcset="https://raw.githubusercontent.com/qiqifahreza/qiqifahreza/main/.github/assets/mobile-footer.svg?v=inter1">
   <img src=".github/assets/footer.svg?v=inter1" alt="Thanks for visiting">
 </picture>
