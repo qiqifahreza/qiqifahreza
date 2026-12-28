@@ -32,7 +32,7 @@ def write(name, height, body, css="", kind="chart"):
 def ghost(i):
     letter = "SUDO"[i]
     color = ["#ef0010", "#0aade1", "#ff8900", "#f69eb8"][i]
-    return f'''<path fill="{color}" d="M-24 26V-4H-20V-16H-16V-20H-8V-24H8V-20H16V-16H20V-4H24V26H20V22H16V18H12V22H8V26H4V20H-4V26H-8V22H-12V18H-16V22H-20V26Z"/>
+    return f'''<path fill="{color}" stroke="#000" stroke-width="4" paint-order="stroke" d="M-24 26V-4H-20V-16H-16V-20H-8V-24H8V-20H16V-16H20V-4H24V26H20V22H16V18H12V22H8V26H4V20H-4V26H-8V22H-12V18H-16V22H-20V26Z"/>
 <path fill="white" d="M-17 -12H-13V-15H-5V-12H-2V-2H-5V1H-13V-2H-17Z M3 -12H7V-15H15V-12H18V-2H15V1H7V-2H3Z"/>
 <path fill="#075bb8" d="M-17 -9H-9V-2H-17ZM3 -9H11V-2H3Z"/>
 <text y="18" text-anchor="middle" font-weight="bold" font-size="21" style="stroke:#03192d;stroke-width:3;fill:white">{letter}</text>'''
@@ -40,9 +40,9 @@ def ghost(i):
 
 def pacman():
     # Adapt the supplied pixel row, facing right along the terminal track.
-    return '''<g fill="#fff600" shape-rendering="crispEdges">
+    return '''<g fill="#fff600" stroke="#000" stroke-width="4" paint-order="stroke" shape-rendering="crispEdges">
 <path d="M-10 -26H10V-22H18V-18H22V-10H14V-6H4V-2H-6V2H4V6H14V10H22V18H18V22H10V26H-10V22H-18V18H-22V10H-26V-10H-22V-18H-18V-22H-10Z"/>
-<path class="chomp" opacity="0" d="M-8 -3H2V-7H12V-11H22V-10H26V10H22V11H12V7H2V3H-8Z"/>
+<path class="chomp" opacity="0" d="M-10 -26H10V-22H18V-18H22V-10H26V10H22V18H18V22H10V26H-10V22H-18V18H-22V10H-26V-10H-22V-18H-18V-22H-10Z"/>
 </g>'''
 
 
