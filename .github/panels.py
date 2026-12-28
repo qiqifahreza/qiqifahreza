@@ -27,7 +27,7 @@ def png(url):
 
 
 def panel(items, awards=False):
-    cols, step, size = (3, 184, 112) if awards else (5, 150, 58)
+    cols, step, size = (3, 215, 112) if awards else (5, 150, 58)
     rows = (len(items) + cols - 1) // cols
     height = rows * step + 90
     name = "achievements" if awards else "tools"
@@ -61,7 +61,10 @@ def panel(items, awards=False):
 <{shape} {frame} fill="#102c42" stroke="#e6b953" stroke-width="2"/>
 <{shape} {frame} class="edge" {delay} fill="none" stroke="{accent}" stroke-width="2" stroke-dasharray="36 259.31"/>
 <g class="float" {delay}><image x="{-size//2}" y="{18 if awards else 23}" width="{size}" height="{size}" xlink:href="{image}"/></g>
-<text text-anchor="middle" y="{step-29 if awards else 126}" font-size="{font}" fill="#fff4dd">{label}</text></g>''')
+<text text-anchor="middle" y="{step-60 if awards else 126}" font-size="{font}" fill="#fff4dd">{label}</text></g>''')
+        if awards:
+            tier = next((t.title() for t in ("bronze", "silver", "gold") if f"-{t}-" in url), "Unlocked")
+            out.append(f'<text x="{x}" y="{y+184}" text-anchor="middle" font-size="18" fill="{accent}">{tier}</text>')
     (ASSETS / f"{name}.svg").write_text("\n".join(out + ["</svg>"]))
 
 

@@ -32,8 +32,3 @@ def background(height, kind):
 <rect width="960" height="{height}" fill="#1793d1" mask="url(#weave)"/>
 <rect width="960" height="{height}" fill="{shade}" opacity="{opacity}"/>
 </g></g>'''
-
-
-def header():
-    template = Path(".github/header.template").read_text()
-    Path(".github/assets/terminal.svg").write_text(template.replace("{{background}}", background(272, "header")))

@@ -6,7 +6,7 @@ I'm **Mochamad Rifki Al Farizi**. I use Arch Linux every day and explore how ope
 
 ## Contributions
 
-![A year of GitHub contributions with an animated terminal scan](.github/assets/calendar.svg)
+![A year of GitHub contributions with an pixel scout tracking each week’s most active day](.github/assets/calendar.svg)
 
 ## Tools and skills
 
@@ -26,8 +26,10 @@ I'm **Mochamad Rifki Al Farizi**. I use Arch Linux every day and explore how ope
 
 [Browse all repositories →](https://github.com/qiqifahreza?tab=repositories)
 
-## Most used languages
+## Activity and languages
 
-![Primary languages across public repositories](.github/assets/languages.svg)
+![Active days and primary languages across public repositories](.github/assets/languages.svg)
 
 <sub>Each public repository with a detected language counts once. Forks and this profile are excluded. [Updated daily](https://github.com/qiqifahreza/qiqifahreza/actions/workflows/profile.yml).</sub>
+
+![Thanks for visiting](.github/assets/footer.svg)

@@ -1,3 +1,4 @@
+from arcade import explorer, stats
 from batik import background
 from panels import panel, tools
 from datetime import date
@@ -29,22 +30,23 @@ class Profile(HTMLParser):
                 raise ValueError("Unexpected badge name")
             self.badges[self.slug] = (src, escape(a["alt"]))
 
-    def render(self):
+    def render(self, counts):
         if len(self.days) < 350 or not self.badges:
             raise ValueError("Incomplete GitHub profile data")
         calendar(self.days)
+        stats(self.days, counts)
         badges = [(src, name.removeprefix("Achievement: ")) for src, name in self.badges.values()]
         panel(badges, awards=True)
         tools()
         return ", ".join(label for _, label in badges)
 
 
-def refresh():
+def refresh(counts):
     profile = Profile()
     for path in ["qiqifahreza?tab=achievements", "users/qiqifahreza/contributions"]:
         with urlopen("https://github.com/" + path, timeout=30) as page:
             profile.feed(page.read().decode())
-    return profile.render()
+    return profile.render(counts)
 
 
 def calendar(days):
@@ -75,4 +77,5 @@ def calendar(days):
 <text x="685" y="226" font-size="15">Less</text><text x="873" y="226" font-size="15">More</text>''')
     for i, color in enumerate(palette):
         parts.append(f'<rect x="{762+20*i}" y="213" width="14" height="14" rx="3" fill="{color}"/>')
+    parts.append(explorer(days))
     Path(".github/assets/calendar.svg").write_text("\n".join(parts + ["</svg>"]))

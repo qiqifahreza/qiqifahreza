@@ -6,7 +6,7 @@ I'm **Mochamad Rifki Al Farizi**. I use Arch Linux every day and explore how ope
 
 ## Contributions
 
-![A year of GitHub contributions with an animated terminal scan](.github/assets/calendar.svg)
+![A year of GitHub contributions with an pixel scout tracking each week’s most active day](.github/assets/calendar.svg)
 
 ## Tools and skills
 
@@ -22,18 +22,22 @@ I'm **Mochamad Rifki Al Farizi**. I use Arch Linux every day and explore how ope
 
 ## Recently updated projects
 
-| Repository | Primary language | Last push (UTC) |
-| --- | --- | --- |
-| [ScaraLinterm](https://github.com/qiqifahreza/ScaraLinterm) | Kotlin | 2026-12-28 |
-| [hmif-profile](https://github.com/qiqifahreza/hmif-profile) | TypeScript | 2026-12-24 |
-| [nusantara_champions](https://github.com/qiqifahreza/nusantara_champions) | Dart | 2026-12-20 |
-| [loq-vantage](https://github.com/qiqifahreza/loq-vantage) | Python | 2026-11-26 |
-| [qiqi-about-potofolio](https://github.com/qiqifahreza/qiqi-about-potofolio) | TypeScript | 2026-11-22 |
+<a href="https://github.com/qiqifahreza/ScaraLinterm"><img width="100%" src=".github/assets/project-0.svg" alt="ScaraLinterm · Kotlin · 2026-12-28"></a>
+
+<a href="https://github.com/qiqifahreza/hmif-profile"><img width="100%" src=".github/assets/project-1.svg" alt="hmif-profile · TypeScript · 2026-12-24"></a>
+
+<a href="https://github.com/qiqifahreza/nusantara_champions"><img width="100%" src=".github/assets/project-2.svg" alt="nusantara_champions · Dart · 2026-12-20"></a>
+
+<a href="https://github.com/qiqifahreza/loq-vantage"><img width="100%" src=".github/assets/project-3.svg" alt="loq-vantage · Python · 2026-11-26"></a>
+
+<a href="https://github.com/qiqifahreza/qiqi-about-potofolio"><img width="100%" src=".github/assets/project-4.svg" alt="qiqi-about-potofolio · TypeScript · 2026-11-22"></a>
 
 [Browse all repositories →](https://github.com/qiqifahreza?tab=repositories)
 
-## Most used languages
+## Activity and languages
 
-![Primary languages across public repositories](.github/assets/languages.svg)
+![Active days and primary languages across public repositories](.github/assets/languages.svg)
 
 <sub>Each public repository with a detected language counts once. Forks and this profile are excluded. [Updated daily](https://github.com/qiqifahreza/qiqifahreza/actions/workflows/profile.yml).</sub>
+
+![Thanks for visiting](.github/assets/footer.svg)
