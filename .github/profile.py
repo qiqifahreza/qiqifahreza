@@ -30,7 +30,7 @@ def chart(counts):
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="{height}" '
            f'viewBox="0 0 960 {height}" font-family="monospace" font-size="19" fill="#fff4dd">',
            '<rect width="100%" height="100%" rx="16" fill="#091b2b"/>',
-           f'<text x="32" y="40">~/languages   •   {total} repositori</text>']
+           f'<text x="32" y="40">~/languages   •   {total} repositories</text>']
     x = 32
     for i, (lang, n) in enumerate(sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))):
         color = colors[i % len(colors)]
@@ -51,21 +51,15 @@ def render(repos):
         raise ValueError("No public language data")
     counts = Counter(r["language"] for r in public)
     chart(counts)
-    languages = ["| Bahasa | Repositori | Persentase |", "| --- | ---: | ---: |"]
-    for lang, n in sorted(counts.items(), key=lambda item: (-item[1], item[0])):
-        languages.append(f"| {lang} | {n} | {n / len(public):.1%} |")
-
     active = sorted((r for r in public if not r["archived"]),
                     key=lambda r: r["pushed_at"], reverse=True)
-    projects = ["| Repositori | Bahasa utama | Push terakhir (UTC) |", "| --- | --- | --- |"]
+    projects = ["| Repository | Primary language | Last push (UTC) |", "| --- | --- | --- |"]
     for r in active[:5]:
         projects.append(f"| [{r['name']}]({r['html_url']}) | {r['language']} | {r['pushed_at'][:10]} |")
 
     return (Path("readme.source.md").read_text()
             .replace("{{badges}}", refresh())
-            .replace("{{projects}}", "\n".join(projects))
-            .replace("{{languages}}", "\n".join(languages))
-            .replace("{{count}}", str(len(public))))
+            .replace("{{projects}}", "\n".join(projects)))
 
 
 if __name__ == "__main__":

@@ -137,7 +137,7 @@
 <rect x="319" y="111" width="14" height="14" rx="3" fill="#19354a"/>
 <rect x="319" y="128" width="14" height="14" rx="3" fill="#19354a"/>
 <rect x="319" y="145" width="14" height="14" rx="3" fill="#19354a"/>
-<text x="319" y="65" font-size="14" fill="#94bdd2">Mei</text>
+<text x="319" y="65" font-size="14" fill="#94bdd2">May</text>
 <rect x="319" y="162" width="14" height="14" rx="3" fill="#19354a"/>
 <rect x="319" y="179" width="14" height="14" rx="3" fill="#19354a"/>
 <rect x="336" y="77" width="14" height="14" rx="3" fill="#19354a"/>
@@ -232,7 +232,7 @@
 <rect x="540" y="128" width="14" height="14" rx="3" fill="#19354a"/>
 <rect x="540" y="145" width="14" height="14" rx="3" fill="#19354a"/>
 <rect x="540" y="162" width="14" height="14" rx="3" fill="#19354a"/>
-<text x="540" y="65" font-size="14" fill="#94bdd2">Agu</text>
+<text x="540" y="65" font-size="14" fill="#94bdd2">Aug</text>
 <rect x="540" y="179" width="14" height="14" rx="3" fill="#19354a"/>
 <rect x="557" y="77" width="14" height="14" rx="3" fill="#19354a"/>
 <rect x="557" y="94" width="14" height="14" rx="3" fill="#19354a"/>
@@ -295,7 +295,7 @@
 <rect x="693" y="94" width="14" height="14" rx="3" fill="#19354a"/>
 <rect x="693" y="111" width="14" height="14" rx="3" fill="#19354a"/>
 <rect x="693" y="128" width="14" height="14" rx="3" fill="#19354a"/>
-<text x="693" y="65" font-size="14" fill="#94bdd2">Okt</text>
+<text x="693" y="65" font-size="14" fill="#94bdd2">Oct</text>
 <rect x="693" y="145" width="14" height="14" rx="3" fill="#19354a"/>
 <rect x="693" y="162" width="14" height="14" rx="3" fill="#19354a"/>
 <rect x="693" y="179" width="14" height="14" rx="3" fill="#19354a"/>
@@ -358,7 +358,7 @@
 <rect x="829" y="179" width="14" height="14" rx="3" fill="#19354a"/>
 <rect x="846" y="77" width="14" height="14" rx="3" fill="#19354a"/>
 <rect x="846" y="94" width="14" height="14" rx="3" fill="#19354a"/>
-<text x="846" y="65" font-size="14" fill="#94bdd2">Des</text>
+<text x="846" y="65" font-size="14" fill="#94bdd2">Dec</text>
 <rect x="846" y="111" width="14" height="14" rx="3" fill="#19354a"/>
 <rect x="846" y="128" width="14" height="14" rx="3" fill="#19354a"/>
 <rect x="846" y="145" width="14" height="14" rx="3" fill="#19354a"/>
@@ -389,8 +389,8 @@
 <rect x="914" y="94" width="14" height="14" rx="3" fill="#75dbff"/>
 <g class="scan"><rect x="-55" y="75" width="80" height="120" fill="url(#trail)"/>
 <path d="M25 74V196" stroke="#ffda86" stroke-width="3"/><path d="M20 199h10l-5 6Z"/></g>
-<text x="30" y="226" font-size="15" fill="#94bdd2">Ahad → Sabtu</text>
-<text x="685" y="226" font-size="15">Sedikit</text><text x="873" y="226" font-size="15">Banyak</text>
+<text x="30" y="226" font-size="15" fill="#94bdd2">Sun → Sat</text>
+<text x="685" y="226" font-size="15">Less</text><text x="873" y="226" font-size="15">More</text>
 <rect x="762" y="213" width="14" height="14" rx="3" fill="#19354a"/>
 <rect x="782" y="213" width="14" height="14" rx="3" fill="#125783"/>
 <rect x="802" y="213" width="14" height="14" rx="3" fill="#1793d1"/>
