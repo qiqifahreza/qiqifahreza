@@ -1,4 +1,4 @@
-from arcade import explorer, stats
+from arcade import chase, stats
 from batik import background
 from panels import panel, tools
 from datetime import date
@@ -54,28 +54,24 @@ def calendar(days):
     start = min(days)
     offset = (start.weekday() + 1) % 7
     parts = ['''<svg xmlns="http://www.w3.org/2000/svg" width="960" height="248" viewBox="0 0 960 248" font-family="monospace" fill="#f9dfa6">
-<style>
-.scan{opacity:0}
-@media (prefers-reduced-motion:no-preference){
-.scan{animation:sweep 10s linear infinite}
-@keyframes sweep{0%{transform:translateX(0);opacity:0}5%,90%{opacity:1}100%{transform:translateX(916px);opacity:0}}
-}
-</style>
-<defs><linearGradient id="trail"><stop stop-color="#32caff" stop-opacity="0"/><stop offset="1" stop-color="#32caff" stop-opacity=".4"/></linearGradient></defs>
 ''', background(248, "chart"), '''
 <text x="30" y="34" font-size="19">qiqi@arch ~ $ git log --graph</text>''']
+    cells = []
     for day, level in sorted(days.items()):
         week, row = divmod((day-start).days + offset, 7)
         x = 30 + week * 17
         if day.day == 1 and x < 916:
             month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[day.month-1]
             parts.append(f'<text x="{x}" y="65" font-size="14" fill="#c8e6ff">{month}</text>')
-        parts.append(f'<rect x="{x}" y="{77+17*row}" width="14" height="14" rx="3" fill="{palette[level]}"/>')
-    parts.append('''<g class="scan"><rect x="-55" y="75" width="80" height="120" fill="url(#trail)"/>
-<path d="M25 74V196" stroke="#ffda86" stroke-width="3"/><path d="M20 199h10l-5 6Z"/></g>
-<text x="30" y="226" font-size="15" fill="#c8e6ff">Sun → Sat</text>
+        y = 77 + 17*row
+        tile = f'x="{x}" y="{y}" width="14" height="14" rx="3"'
+        parts.append(f'<rect {tile} fill="{palette[0]}"/>')
+        if level:
+            parts.append(f'<rect class="dot{len(cells)}" {tile} fill="{palette[level]}"/>')
+            cells.append((x+7, y+7))
+    parts.append('''<text x="30" y="226" font-size="15" fill="#c8e6ff">Sun → Sat</text>
 <text x="685" y="226" font-size="15">Less</text><text x="873" y="226" font-size="15">More</text>''')
     for i, color in enumerate(palette):
         parts.append(f'<rect x="{762+20*i}" y="213" width="14" height="14" rx="3" fill="{color}"/>')
-    parts.append(explorer(days))
+    parts.append(chase(cells))
     Path(".github/assets/calendar.svg").write_text("\n".join(parts + ["</svg>"]))

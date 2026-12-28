@@ -29,11 +29,13 @@ def write(name, height, body, css="", kind="chart"):
     (ROOT / (name + ".svg")).write_text(svg)
 
 
-def robot():
-    return '''<path fill="#52dfff" d="M-32 -9H-6V-5H-32ZM-42 2H-9V6H-42ZM-30 12H-5V16H-30Z"/>
-<path fill="#ffd474" stroke="#03192d" stroke-width="3" d="M-17 -18H9L23 -8H6V9H-17L-24 0Z"/>
-<path fill="#08233b" d="M-13 -12H6V-3H-13Z"/><path fill="#83faff" d="M-3 -11H3V-4H-3Z"/>
-<path class="jaw" fill="#ffae3f" stroke="#03192d" stroke-width="2" d="M-16 8H12L23 4V13L10 18H-16Z"/>'''
+def ghost(i):
+    letter = "SUDO"[i]
+    color = ["#ef0010", "#0aade1", "#ff8900", "#f69eb8"][i]
+    return f'''<path fill="{color}" d="M-24 26V-4H-20V-16H-16V-20H-8V-24H8V-20H16V-16H20V-4H24V26H20V22H16V18H12V22H8V26H4V20H-4V26H-8V22H-12V18H-16V22H-20V26Z"/>
+<path fill="white" d="M-17 -12H-13V-15H-5V-12H-2V-2H-5V1H-13V-2H-17Z M3 -12H7V-15H15V-12H18V-2H15V1H7V-2H3Z"/>
+<path fill="#075bb8" d="M-17 -9H-9V-2H-17ZM3 -9H11V-2H3Z"/>
+<text y="18" text-anchor="middle" font-weight="bold" font-size="21" style="stroke:#03192d;stroke-width:3;fill:white">{letter}</text>'''
 
 
 def pacman():
@@ -54,16 +56,13 @@ def header():
 @keyframes escape{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(340px)}}
 """
     monsters = []
-    for i, (letter, color) in enumerate(zip("SUDO", ["#ef0010", "#0aade1", "#ff8900", "#f69eb8"])):
+    for i in range(4):
         x = 250 + i * 86
         hit = 10 + (x-80-22)*80/480
         css += f".m{i}{{animation:catch{i} 9s linear infinite}}@keyframes catch{i}{{0%,{hit}%{{opacity:1;transform:scale(1)}}{hit+3}%,100%{{opacity:0;transform:scale(.05)}}}}"
         monsters.append(f'''<g transform="translate({x} 0)"><g class="m{i}">
 <g class="hop" style="animation-delay:-{i*.15}s">
-<path fill="{color}" d="M-24 26V-4H-20V-16H-16V-20H-8V-24H8V-20H16V-16H20V-4H24V26H20V22H16V18H12V22H8V26H4V20H-4V26H-8V22H-12V18H-16V22H-20V26Z"/>
-<path fill="white" d="M-17 -12H-13V-15H-5V-12H-2V-2H-5V1H-13V-2H-17Z M3 -12H7V-15H15V-12H18V-2H15V1H7V-2H3Z"/>
-<path fill="#075bb8" d="M-17 -9H-9V-2H-17ZM3 -9H11V-2H3Z"/>
-<text y="18" text-anchor="middle" font-weight="bold" font-size="21" style="stroke:#03192d;stroke-width:3;fill:white">{letter}</text>
+{ghost(i)}
 </g></g></g>''')
     write("terminal", 332, f'''<defs><clipPath id="typing"><rect class="type" x="40" y="16" width="360" height="40"/></clipPath></defs>
 <text clip-path="url(#typing)" x="40" y="44" font-size="21" fill="{GOLD}">[ OK ] Arch Linux ready</text>
@@ -82,35 +81,57 @@ def header():
 
 
 def projects(active):
-    links = []
-    for i, repo in enumerate(active[:5]):
-        name = repo["name"]
-        label = name if len(name) <= 34 else name[:31]+"..."
-        lang = escape(repo["language"] or "Other")
-        date = repo["pushed_at"][:10]
-        color = [BLUE, GOLD, "#a0f7bc", "#d6adff", "#ffabab"][i]
-        write(f"project-{i}", 132, f'''<rect x="14" y="11" width="932" height="110" rx="12" fill="#061c31" fill-opacity=".75" stroke="#49718c"/>
-<rect x="30" y="28" width="5" height="76" rx="2" fill="{color}"/>
-<text x="56" y="57" font-size="30" font-weight="bold">{escape(label)}</text>
-<text x="907" y="55" text-anchor="end" font-size="25" fill="{GOLD}">★ {repo['stargazers_count']}</text>
-<circle class="pulse" cx="65" cy="91" r="7" fill="{color}"/>
-<text x="85" y="99" font-size="24" fill="{color}">{lang}</text>
-<text x="910" y="99" text-anchor="end" font-size="24">Pushed {date} UTC</text>''')
-        links.append(f'<a href="{repo["html_url"]}"><img width="100%" src=".github/assets/project-{i}.svg" alt="{escape(name)} · {lang} · {date}"></a>')
-    return "\n\n".join(links)
+    rows = ["| Repository | Primary language | Last push (UTC) |", "| :--- | :--- | ---: |"]
+    for repo in active[:5]:
+        rows.append(f"| **[{repo['name']}]({repo['html_url']})** | `{repo['language']}` | {repo['pushed_at'][:10]} |")
+    return "\n".join(rows)
 
 
-def explorer(days):
-    # Follow the highest activity cell of each week with a pixel scout.
-    weeks = {}
-    for day, level in sorted(days.items()):
-        col, row = divmod((day-min(days)).days + (min(days).weekday()+1)%7, 7)
-        if level and (col not in weeks or level > weeks[col][0]):
-            weeks[col] = level, row
-    points = [(37+i*17, 84+17*weeks.get(i,(0,3))[1]) for i in range(col+1)]
-    frames = "".join(f"{100*i/col:.2f}%{{transform:translate({x}px,{y}px)}}" for i,(x,y) in enumerate(points))
-    return f'''<style>@media(prefers-reduced-motion:no-preference){{.scout{{animation:route 18s linear infinite;opacity:1}}@keyframes route{{{frames}}}}}</style>
-<g class="scout" opacity="0"><g transform="scale(.53)">{robot()}</g></g>'''
+def chase(cells):
+    # Move along grid lines. Use the same clock for the sprites and the cells.
+    route = [(37, 135, 0)]
+    arrivals = {}
+
+    def move(x, y):
+        a, b, distance = route[-1]
+        if (a, b) != (x, y):
+            route.append((x, y, distance + abs(a-x) + abs(b-y)))
+
+    for x, y in sorted(cells):
+        move(x, route[-1][1])
+        move(x, y)
+        arrivals[x, y] = route[-1][2]
+    move(921, route[-1][1])
+    distance = route[-1][2]
+    duration = distance / 112 + 4
+    frames = []
+    turns = []
+    for j, (x, y, d) in enumerate(route):
+        pct = (1+d/112)*100/duration
+        frames.append(f"{pct:.3f}%{{transform:translate({x}px,{y}px)}}")
+        if j+1 < len(route):
+            next_y = route[j+1][1]
+            angle = 90 if next_y > y else -90 if next_y < y else 0
+            turns.append(f"{pct:.3f}%{{transform:rotate({angle}deg)}}")
+    css = f"""
+.cast{{opacity:0}}
+@media(prefers-reduced-motion:no-preference){{
+.cast{{animation:travel {duration}s linear infinite}}
+@keyframes travel{{0%{{transform:translate(37px,135px);opacity:0}}5%{{opacity:1}}
+{''.join(frames)}
+94%{{opacity:1}}100%{{opacity:0;transform:translate({route[-1][0]}px,{route[-1][1]}px)}}}}
+.face{{animation:turn {duration}s steps(1) infinite}}
+@keyframes turn{{{''.join(turns)}}}
+.chomp{{animation:chew .24s steps(1) infinite}}
+@keyframes chew{{50%{{opacity:1}}}}
+"""
+    for i, point in enumerate(cells):
+        hit = (1+arrivals[point]/112)*100/duration
+        css += f".dot{i}{{animation:eat{i} {duration}s linear infinite}}@keyframes eat{i}{{0%,{hit:.3f}%{{opacity:1}}{hit+.4:.3f}%,94%{{opacity:0}}100%{{opacity:1}}}}\n"
+    sprites = [f'<g class="cast"><g class="face"><g transform="scale(.48)">{pacman()}</g></g></g>']
+    for i in range(4):
+        sprites.append(f'<g class="cast" style="animation-delay:{(i+1)*.33}s"><g transform="scale(.54)">{ghost(i)}</g></g>')
+    return '<style>'+css+'}</style>'+''.join(reversed(sprites))
 
 
 def stats(days, counts):

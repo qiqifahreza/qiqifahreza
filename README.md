@@ -2,11 +2,13 @@
 
 ## About me
 
-I'm **Mochamad Rifki Al Farizi**. I use Arch Linux every day and explore how operating systems work by building tools for the terminal. One question keeps me experimenting with Android and Debian: how much of my Linux desktop can I bring to a phone?
+I'm **Mochamad Rifki Al Farizi**. I use **Arch Linux** every day and explore how operating systems work by building tools for the terminal. I experiment with Android and Debian to answer one question.
 
-## Contributions
+> *How much of my Linux desktop can I bring to a phone?*
 
-![A year of GitHub contributions with an pixel scout tracking each week’s most active day](.github/assets/calendar.svg)
+## Contributions · `SUDO chase`
+
+![A year of GitHub contributions with Pac-Man eating active squares as four SUDO ghosts follow](.github/assets/calendar.svg)
 
 ## Tools and skills
 
@@ -22,17 +24,15 @@ I'm **Mochamad Rifki Al Farizi**. I use Arch Linux every day and explore how ope
 
 ## Recently updated projects
 
-<a href="https://github.com/qiqifahreza/ScaraLinterm"><img width="100%" src=".github/assets/project-0.svg" alt="ScaraLinterm · Kotlin · 2026-12-28"></a>
+| Repository | Primary language | Last push (UTC) |
+| :--- | :--- | ---: |
+| **[ScaraLinterm](https://github.com/qiqifahreza/ScaraLinterm)** | `Kotlin` | 2026-12-28 |
+| **[hmif-profile](https://github.com/qiqifahreza/hmif-profile)** | `TypeScript` | 2026-12-24 |
+| **[nusantara_champions](https://github.com/qiqifahreza/nusantara_champions)** | `Dart` | 2026-12-20 |
+| **[loq-vantage](https://github.com/qiqifahreza/loq-vantage)** | `Python` | 2026-11-26 |
+| **[qiqi-about-potofolio](https://github.com/qiqifahreza/qiqi-about-potofolio)** | `TypeScript` | 2026-11-22 |
 
-<a href="https://github.com/qiqifahreza/hmif-profile"><img width="100%" src=".github/assets/project-1.svg" alt="hmif-profile · TypeScript · 2026-12-24"></a>
-
-<a href="https://github.com/qiqifahreza/nusantara_champions"><img width="100%" src=".github/assets/project-2.svg" alt="nusantara_champions · Dart · 2026-12-20"></a>
-
-<a href="https://github.com/qiqifahreza/loq-vantage"><img width="100%" src=".github/assets/project-3.svg" alt="loq-vantage · Python · 2026-11-26"></a>
-
-<a href="https://github.com/qiqifahreza/qiqi-about-potofolio"><img width="100%" src=".github/assets/project-4.svg" alt="qiqi-about-potofolio · TypeScript · 2026-11-22"></a>
-
-[Browse all repositories →](https://github.com/qiqifahreza?tab=repositories)
+**[Browse all repositories →](https://github.com/qiqifahreza?tab=repositories)**
 
 ## Activity and languages
 

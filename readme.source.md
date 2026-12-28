@@ -2,11 +2,13 @@
 
 ## About me
 
-I'm **Mochamad Rifki Al Farizi**. I use Arch Linux every day and explore how operating systems work by building tools for the terminal. One question keeps me experimenting with Android and Debian: how much of my Linux desktop can I bring to a phone?
+I'm **Mochamad Rifki Al Farizi**. I use **Arch Linux** every day and explore how operating systems work by building tools for the terminal. I experiment with Android and Debian to answer one question.
 
-## Contributions
+> *How much of my Linux desktop can I bring to a phone?*
 
-![A year of GitHub contributions with an pixel scout tracking each week’s most active day](.github/assets/calendar.svg)
+## Contributions · `SUDO chase`
+
+![A year of GitHub contributions with Pac-Man eating active squares as four SUDO ghosts follow](.github/assets/calendar.svg)
 
 ## Tools and skills
 
@@ -24,7 +26,7 @@ I'm **Mochamad Rifki Al Farizi**. I use Arch Linux every day and explore how ope
 
 {{projects}}
 
-[Browse all repositories →](https://github.com/qiqifahreza?tab=repositories)
+**[Browse all repositories →](https://github.com/qiqifahreza?tab=repositories)**
 
 ## Activity and languages
 
