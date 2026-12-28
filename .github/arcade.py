@@ -46,7 +46,7 @@ def pacman():
 </g>'''
 
 
-def header():
+def header(days):
     css = """
 .chomp{animation:chomp .32s steps(1) infinite}
 @keyframes chomp{50%{opacity:1}}
@@ -55,18 +55,25 @@ def header():
         f'<g transform="translate({665+i*73} 272)"><g class="hop" style="animation-delay:-{i*.15}s">{ghost(i)}</g></g>'
         for i in range(4)
     )
-    write("sudo-header", 332, f'''<text x="36" y="121" font-weight="bold" font-size="64" letter-spacing="-3">RifkyAlFareza</text>
-<text x="40" y="164" font-size="23" fill="{BLUE}">Operating Systems &amp; Software</text>
-<text x="40" y="210" font-size="21" fill="{GOLD}">[qiqi@home ~]$ ./sudo-run</text>
-<rect class="pulse" x="366" y="192" width="12" height="21" fill="{GOLD}"/>
-<g transform="translate(722 289) scale(.58) translate(-538 -270)">
+    recent = [int(bool(days[d])) for d in sorted(days)[-28:]]
+    bars = "".join(
+        f'<rect x="{599+i*12}" y="{88-27*v}" width="8" height="{8+27*v}" rx="2" fill="{BLUE if v else "#48708d"}"/>'
+        for i, v in enumerate(recent))
+    write("sudo-header", 184, f'''<text x="25" y="68" font-weight="bold" font-size="59" letter-spacing="-3">RifkyAlFareza</text>
+<text x="28" y="107" font-size="23" fill="{BLUE}">Operating Systems &amp; Software</text>
+<path stroke="#56829a" d="M28 124H934"/>
+<text x="28" y="161" font-size="21" fill="{GOLD}">[qiqi@home ~]$ ./sudo-run</text>
+<rect class="pulse" x="354" y="143" width="12" height="21" fill="{GOLD}"/>
+<text x="599" y="42" fill="{GOLD}" font-size="18">{sum(recent)} active days / last 28</text>
+<g class="load">{bars}</g>
+<g transform="translate(722 155) scale(.58) translate(-538 -270)">
 <g transform="translate(570 270) scale(1.12)">{pacman()}</g>
 <path class="pulse" d="M611 270h17" stroke="{GOLD}" stroke-width="5" stroke-dasharray="5 7"/>
 {monsters}</g>''', css, "header")
-    write("footer", 94, f'''<text x="36" y="56" font-size="25" fill="{GOLD}">[qiqi@home ~]$ exit</text>
-<rect class="pulse" x="336" y="36" width="12" height="23" fill="{BLUE}"/>
-<text x="920" y="56" font-size="24" text-anchor="end">Thanks for visiting!</text>
-<rect class="load" x="36" y="73" width="884" height="3" fill="{BLUE}"/>''')
+    write("footer", 62, f'''<text x="36" y="37" font-size="25" fill="{GOLD}">[qiqi@home ~]$ exit</text>
+<rect class="pulse" x="336" y="17" width="12" height="23" fill="{BLUE}"/>
+<text x="920" y="37" font-size="24" text-anchor="end">Thanks for visiting!</text>
+<rect class="load" x="36" y="49" width="884" height="3" fill="{BLUE}"/>''')
 
 
 def projects(active):
@@ -146,26 +153,24 @@ def chase(cells):
     return '<style>'+css+'}</style>'+''.join(score)+''.join(reversed(sprites))
 
 
-def stats(days, counts):
+def stats(days, counts, calendar):
     total = sum(counts.values())
     active = sum(bool(level) for level in days.values())
     colors = [BLUE, GOLD, "#cbb0ff", "#fe9db6", "#92f2bc", "#ffac79", "#9feaff", "#f6a4ff", "#bbde70"]
-    height = max(380, 106 + len(counts)*40)
-    mid = height//2
-    body = f'''<rect x="20" y="20" width="334" height="{height-40}" rx="15" fill="#061d33" stroke="#427e9c"/>
-<text x="187" y="65" text-anchor="middle" font-size="23" fill="{GOLD}">~/activity</text>
-<circle cx="187" cy="{mid}" r="101" stroke="#163955" stroke-width="18" fill="none"/>
-<circle cx="187" cy="{mid}" r="101" transform="rotate(-90 187 {mid})" stroke="{BLUE}" stroke-width="18" stroke-linecap="round" fill="none" stroke-dasharray="{634.6*active/len(days):.2f} 635" class="ring"/>
-<text x="187" y="{mid+5}" text-anchor="middle" font-size="56">{active}</text>
-<text x="187" y="{mid+38}" text-anchor="middle" font-size="20">active days</text>
-<text x="187" y="{height-48}" text-anchor="middle" font-size="19" fill="{GOLD}">Last {len(days)} days</text>
-<text x="389" y="58" font-size="23" fill="{GOLD}">~/languages</text>
-<text x="924" y="58" text-anchor="end" font-size="21">{total} repos</text>'''
+    height = max(440, 304 + ((len(counts)+1)//2)*32)
+    body = calendar + f'''<path d="M26 243H935" stroke="#567c98"/>
+<circle cx="112" cy="351" r="74" stroke="#254562" stroke-width="12" fill="#061d33"/>
+<circle cx="112" cy="351" r="74" transform="rotate(-90 112 351)" stroke="{BLUE}" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="{465*active/len(days):.2f} 465" class="ring"/>
+<text x="112" y="354" text-anchor="middle" font-size="42">{active}</text>
+<text x="112" y="378" text-anchor="middle" font-size="17">active days</text>
+<text x="224" y="278" font-size="21" fill="{GOLD}">~/languages</text>
+<text x="930" y="278" text-anchor="end" font-size="18">{total} repositories</text>'''
     for i,(lang,n) in enumerate(counts.most_common()):
-        y = 99+i*40
+        x, y = 224+369*(i%2), 314+32*(i//2)
         color = colors[i%len(colors)]
-        body += f'''<text x="389" y="{y}" font-size="{min(22,265//len(lang))}">{escape(lang)}</text>
-<rect x="573" y="{y-14}" width="246" height="13" rx="6" fill="#254562"/>
-<rect class="load" style="animation-delay:-{i*.12}s" x="573" y="{y-14}" width="{246*n/total:.2f}" height="13" rx="6" fill="{color}"/>
-<text x="924" y="{y}" text-anchor="end" font-size="22" fill="{color}">{n/total:.1%}</text>'''
-    write("languages",height,body,".ring{animation:draw 8s ease-out infinite}@keyframes draw{0%{stroke-dashoffset:635}28%,100%{stroke-dashoffset:0}}")
+        body += f'''<g transform="translate({x} {y})">
+<text font-size="{min(20,213//len(lang))}">{escape(lang)}</text>
+<rect x="138" y="-12" width="123" height="11" rx="5" fill="#254562"/>
+<rect class="load" style="animation-delay:-{i*.12}s" x="138" y="-12" width="{123*n/total:.2f}" height="11" rx="5" fill="{color}"/>
+<text x="337" text-anchor="end" font-size="19" fill="{color}">{n/total:.1%}</text></g>'''
+    write("sudo-calendar",height,body,".ring{animation:draw 8s ease-out infinite}@keyframes draw{0%{stroke-dashoffset:465}28%,100%{stroke-dashoffset:0}}")

@@ -11,8 +11,8 @@ def background(height, kind):
     veil = {"header": .68, "tools": .74, "achievements": .74, "chart": .82}[kind]
     return f'''<style>text{{paint-order:stroke;stroke:#051b30;stroke-width:3px;stroke-linejoin:round}}</style><g xmlns:xlink="http://www.w3.org/1999/xlink">
 <style>@media(prefers-reduced-motion:no-preference){{
-.sweep{{animation:shine 1s linear infinite}}
-@keyframes shine{{from{{transform:translateX(-220px)}}to{{transform:translateX({960+height}px)}}}}
+.sweep{{animation:shine 3s linear infinite}}
+@keyframes shine{{from{{transform:translateX(-220px)}}33.333333%,100%{{transform:translateX({960+height}px)}}}}
 }}</style>
 <defs>
 <clipPath id="panel"><rect width="960" height="{height}" rx="16"/></clipPath>

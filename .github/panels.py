@@ -26,46 +26,35 @@ def png(url):
     return "data:image/png;base64," + b64encode(data).decode()
 
 
-def panel(items, awards=False):
-    cols, step, size = (3, 215, 112) if awards else (5, 150, 58)
-    rows = (len(items) + cols - 1) // cols
-    height = rows * step + 90
-    name = "achievements" if awards else "tools"
-    accent = "#ffd582" if awards else "#65d6ff"
-    out = [f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
- width="960" height="{height}" viewBox="0 0 960 {height}" font-family="monospace">
-{STYLE}
-{background(height, name)}
-<circle class="led" cx="36" cy="35" r="6" fill="{accent}"/>
-<text x="56" y="42" font-size="21" fill="#fff1d4">~/{name}</text>''']
-    if awards:
-        out.append(f'<text x="930" y="42" text-anchor="end" fill="{accent}" font-size="19">{len(items):02} unlocked</text>')
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        images = list(pool.map(png, [url for url, label in items]))
-    for i, ((url, label), image) in enumerate(zip(items, images)):
-        row, col = divmod(i, cols)
-        width = 912 // cols
-        count = min(cols, len(items) - row * cols)
-        x = 480 + (col - (count - 1) / 2) * width
-        y = 66 + row * step
-        frame = f'x="{-width//2+6}" y="0" width="{width-12}" height="{step-12}" rx="13"'
-        shape = "rect" if awards else "circle"
-        if not awards:
-            frame = 'cx="0" cy="50" r="47"'
-        delay = f'style="animation-delay:-{i*.47:.2f}s"'
-        font = min(21, int((width-34) / (.62 * len(label))))
-        out.append(f'''<g transform="translate({x} {y})">
-<{shape} {frame} fill="#102c42" stroke="#e6b953" stroke-width="2"/>
-<{shape} {frame} class="edge" {delay} fill="none" stroke="{accent}" stroke-width="3" stroke-dasharray="36 259.31"/>
-<g class="float" {delay}><image x="{-size//2}" y="{18 if awards else 23}" width="{size}" height="{size}" xlink:href="{image}"/></g>
-<text text-anchor="middle" y="{step-60 if awards else 126}" font-size="{font}" fill="#fff4dd">{label}</text></g>''')
-        if awards:
-            tier = next((t.title() for t in ("bronze", "silver", "gold") if f"-{t}-" in url), "Unlocked")
-            out.append(f'<text x="{x}" y="{y+184}" text-anchor="middle" font-size="18" fill="{accent}">{tier}</text>')
-    (ASSETS / f"{name}.svg").write_text("\n".join(out + ["</svg>"]))
-
-
-def tools():
+def panel(badges):
     names = "Linux Debian Android Bash PowerShell Kotlin Java Python TypeScript Git".split()
-    panel([(f"https://raw.githubusercontent.com/github/explore/main/topics/{n.lower()}/{n.lower()}.png", n)
-           for n in names])
+    urls = [f"https://raw.githubusercontent.com/github/explore/main/topics/{n.lower()}/{n.lower()}.png" for n in names]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        icons = list(pool.map(png, urls + [url for url, _ in badges]))
+    height = 179 + 98*((len(badges)+2)//3)
+    out = [f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+ width="960" height="{height}" viewBox="0 0 960 {height}" font-family="monospace" fill="#fff4dd">
+{STYLE}
+{background(height, "tools")}
+<text x="20" y="28" font-size="19" fill="#65d6ff">~/tools</text>
+<text x="940" y="28" text-anchor="end" font-size="17">Systems · Automation · Development</text>''']
+    for i, name in enumerate(names):
+        out.append(f'''<g transform="translate({57+94*i} 70)">
+<circle r="30" fill="#102c42" stroke="#e6b953" stroke-width="2"/>
+<circle r="30" class="edge" style="animation-delay:-{i*.47}s" fill="none" stroke="#65d6ff" stroke-width="3" stroke-dasharray="27 161.5"/>
+<g class="float" style="animation-delay:-{i*.31}s"><image x="-19" y="-17" width="38" height="38" xlink:href="{icons[i]}"/></g>
+<text text-anchor="middle" y="54" font-size="{min(16,145//len(name))}">{name}</text></g>''')
+    out.append(f'''<path d="M20 137H940" stroke="#527991"/>
+<text x="20" y="162" font-size="19" fill="#ffda81">~/achievements</text>
+<text x="940" y="162" text-anchor="end" font-size="17">{len(badges)} unlocked</text>''')
+    for i,(url,label) in enumerate(badges):
+        row,col = divmod(i,3)
+        width = 930 // min(3,len(badges)-3*row)
+        tier = next((t.title() for t in ("bronze","silver","gold") if f"-{t}-" in url), "Unlocked")
+        out.append(f'''<g transform="translate({20+col*width} {174+98*row})">
+<rect width="{width-10}" height="87" rx="12" fill="#102c42" stroke="#c79540"/>
+<rect width="{width-10}" height="87" rx="12" fill="none" class="edge" stroke="#ffda81" stroke-width="2" stroke-dasharray="46 249.31"/>
+<g class="float" style="animation-delay:-{i*.6}s"><image x="8" y="9" width="74" height="74" xlink:href="{icons[len(names)+i]}"/></g>
+<text x="94" y="39" font-size="{min(22,300//len(label))}" font-weight="bold">{label}</text>
+<text x="94" y="64" font-size="17" fill="#ffda81">{tier}</text></g>''')
+    (ASSETS / "tools.svg").write_text("\n".join(out+["</svg>"]))

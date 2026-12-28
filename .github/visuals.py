@@ -1,10 +1,8 @@
-from arcade import chase, stats
-from batik import background
-from panels import panel, tools
+from arcade import chase, header, stats
+from panels import panel
 from datetime import date
 from html import escape
 from html.parser import HTMLParser
-from pathlib import Path
 import re
 from urllib.request import urlopen
 
@@ -33,11 +31,10 @@ class Profile(HTMLParser):
     def render(self, counts):
         if len(self.days) < 350 or not self.badges:
             raise ValueError("Incomplete GitHub profile data")
-        calendar(self.days)
-        stats(self.days, counts)
+        header(self.days)
+        stats(self.days, counts, calendar(self.days))
         badges = [(src, name.removeprefix("Achievement: ")) for src, name in self.badges.values()]
-        panel(badges, awards=True)
-        tools()
+        panel(badges)
         return ", ".join(label for _, label in badges)
 
 
@@ -53,9 +50,7 @@ def calendar(days):
     palette = ["#19354a", "#125783", "#1793d1", "#75dbff", "#ffd582"]
     start = min(days)
     offset = (start.weekday() + 1) % 7
-    parts = ['''<svg xmlns="http://www.w3.org/2000/svg" width="960" height="248" viewBox="0 0 960 248" font-family="monospace" fill="#f9dfa6">
-''', background(248, "chart"), '''
-<text x="30" y="34" font-size="19">qiqi@home ~ $ git log --graph</text>''']
+    parts = ['''<text x="30" y="34" font-size="19">qiqi@home ~ $ git log --graph</text>''']
     cells = []
     for day, level in sorted(days.items()):
         week, row = divmod((day-start).days + offset, 7)
@@ -74,4 +69,4 @@ def calendar(days):
     for i, color in enumerate(palette):
         parts.append(f'<rect x="{762+20*i}" y="213" width="14" height="14" rx="3" fill="{color}"/>')
     parts.append(chase(cells))
-    Path(".github/assets/sudo-calendar.svg").write_text("\n".join(parts + ["</svg>"]))
+    return "\n".join(parts)

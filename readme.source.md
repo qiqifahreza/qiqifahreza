@@ -1,4 +1,4 @@
-![RifkyAlFareza — Operating systems + software](.github/assets/sudo-header.svg?v=night5)
+![RifkyAlFareza — Operating systems + software](.github/assets/sudo-header.svg?v=compact6)
 
 ## About me
 
@@ -6,21 +6,19 @@ I'm **Mochamad Rifki Al Farizi**. I explore how operating systems work by buildi
 
 > *How much of my Linux desktop can I bring to a phone?*
 
-## Contributions · `SUDO chase`
+## Contributions and languages
 
-![A year of GitHub contributions with Pac-Man eating active squares as four SUDO ghosts follow](.github/assets/sudo-calendar.svg?v=night5)
+![A year of GitHub contributions with Pac-Man eating active squares as four SUDO ghosts follow, active days and language breakdown](.github/assets/sudo-calendar.svg?v=compact6)
 
-## Tools and skills
+<sub>Each public repository with a detected language counts once. Forks and this profile are excluded. [Updated daily](https://github.com/qiqifahreza/qiqifahreza/actions/workflows/profile.yml).</sub>
 
-![Linux, Debian, Android, Bash, PowerShell, Kotlin, Java, Python, TypeScript and Git](.github/assets/tools.svg?v=night5)
+## Tools and achievements
+
+[![Linux, Debian, Android, Bash, PowerShell, Kotlin, Java, Python, TypeScript and Git. GitHub achievements: {{badges}}](.github/assets/tools.svg?v=compact6)](https://github.com/qiqifahreza?tab=achievements)
 
 - **Linux and Android** — I work with shell sessions, Debian services, and graphical Linux apps on Android.
 - **Automation** — I write shell and PowerShell scripts and use GitHub Actions to keep this profile up to date.
 - **Software development** — I build Android apps in Kotlin, practice object-oriented programming in Java, and develop web interfaces in TypeScript.
-
-## GitHub achievements
-
-[![{{badges}}](.github/assets/achievements.svg?v=night5)](https://github.com/qiqifahreza?tab=achievements)
 
 ## Recently updated projects
 
@@ -28,10 +26,4 @@ I'm **Mochamad Rifki Al Farizi**. I explore how operating systems work by buildi
 
 **[Browse all repositories →](https://github.com/qiqifahreza?tab=repositories)**
 
-## Activity and languages
-
-![Active days and primary languages across public repositories](.github/assets/languages.svg?v=night5)
-
-<sub>Each public repository with a detected language counts once. Forks and this profile are excluded. [Updated daily](https://github.com/qiqifahreza/qiqifahreza/actions/workflows/profile.yml).</sub>
-
-![Thanks for visiting](.github/assets/footer.svg?v=night5)
+![Thanks for visiting](.github/assets/footer.svg?v=compact6)

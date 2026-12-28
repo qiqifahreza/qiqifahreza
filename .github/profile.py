@@ -1,4 +1,4 @@
-from arcade import header, projects
+from arcade import projects
 from visuals import refresh
 """Render the profile from public GitHub repositories."""
 from collections import Counter
@@ -28,7 +28,6 @@ def render(repos):
     if not public:
         raise ValueError("No public language data")
     counts = Counter(r["language"] for r in public)
-    header()
     active = sorted((r for r in public if not r["archived"]),
                     key=lambda r: r["pushed_at"], reverse=True)
     return (Path("readme.source.md").read_text()
